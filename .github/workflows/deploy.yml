@@ -35,7 +35,9 @@ jobs:
 
             systemctl restart podai
             sleep 3
-            if curl -fsS http://127.0.0.1:3000/ | grep -q PodAI; then
+            # health check: / may redirect (auth wall) — follow it; any final
+            # page (home or sign-in) must render the PodAI title
+            if curl -fsSL http://127.0.0.1:3000/ | grep -q PodAI; then
               echo "✓ health check passed — PodAI is live"
             else
               echo "✗ health check FAILED" >&2
