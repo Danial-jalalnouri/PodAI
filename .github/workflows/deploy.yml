@@ -1,0 +1,45 @@
+name: Deploy to Hetzner
+
+on:
+  push:
+    branches: [main]
+
+# one deploy at a time; never cancel mid-deploy
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          HOST: ${{ secrets.HETZNER_HOST }}
+        run: |
+          install -m 600 -D /dev/null ~/.ssh/deploy_key
+          echo "$SSH_KEY" > ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new -o BatchMode=yes "root@$HOST" 'bash -s' <<'DEPLOY'
+            set -e
+            cd /opt/podai
+            echo "previous commit: $(git log --oneline -1)"
+            git pull --ff-only origin main
+            echo "deployed commit:  $(git log --oneline -1)"
+
+            # reinstall deps only when package.json changed
+            if git diff --name-only 'HEAD@{1}' HEAD | grep -q '^package'; then
+              echo "package.json changed → npm install"
+              npm install --omit=dev --no-audit --no-fund 2>&1 | tail -1
+            fi
+
+            systemctl restart podai
+            sleep 3
+            if curl -fsS http://127.0.0.1:3000/ | grep -q PodAI; then
+              echo "✓ health check passed — PodAI is live"
+            else
+              echo "✗ health check FAILED" >&2
+              journalctl -u podai -n 20 --no-pager | tail -10
+              exit 1
+            fi
+          DEPLOY
