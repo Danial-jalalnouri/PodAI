@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PodAI — episode content pack</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>🎙 PodAI</h1>
+    <p>Upload an episode → transcript · show notes · chapters · blog · social posts + images</p>
+  </header>
+
+  <main>
+    <form action="/episodes" method="post" enctype="multipart/form-data" class="drop">
+      <input type="file" name="file" accept="video/*,audio/*" required>
+      <button type="submit">Process episode →</button>
+      <span class="hint">mp4 · mov · mp3 · wav · m4a · flac … up to 1 GB</span>
+    </form>
+
+    <h2>Recent episodes</h2>
+    <% if (episodes.length === 0) { %>
+      <p class="muted">Nothing here yet — drop your first episode above.</p>
+    <% } else { %>
+      <table class="list">
+        <thead><tr><th>File</th><th>Status</th><th>Created</th></tr></thead>
+        <tbody>
+          <% for (const ep of episodes) { %>
+            <tr onclick="location.href='/episodes/<%= ep.id %>'">
+              <td><%= ep.filename %></td>
+              <td><span class="badge s-<%= ep.status %>"><%= ep.status %></span></td>
+              <td class="muted"><%= new Date(ep.created_at).toLocaleString() %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+
+  <footer>One Node.js process · Postgres only · local Whisper · OpenRouter text + images</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= episode.filename %> — PodAI</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1><a href="/">🎙 PodAI</a></h1>
+    <p class="crumb">/ <%= episode.filename %></p>
+  </header>
+
+  <main>
+    <%- include('partials/status', { episode, outputs, cost, stages }) %>
+  </main>
+
+  <footer>Everything runs on this server · retried steps are free (checkpoints)</footer>
+</body>
+</html>

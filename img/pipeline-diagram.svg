@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#bc8cff"/>
+    </marker>
+    <marker id="ar3" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f0883e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="700" fill="#0d1117"/>
+
+  <text x="600" y="56" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="middle">One input → a chain of steps → a package of outputs</text>
+  <text x="600" y="86" font-size="15" fill="#9198a1" text-anchor="middle">local tools + local AI + several different AI API calls</text>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="60" y="130" width="200" height="120" rx="14" fill="rgba(88,166,255,.1)" stroke="rgba(88,166,255,.5)"/>
+    <circle cx="106" cy="176" r="22" fill="#58a6ff"/>
+    <path d="M 106 164 v 24 M 94 176 h 24" stroke="#04121f" stroke-width="4" stroke-linecap="round"/>
+    <text x="160" y="172" font-size="16" font-weight="600" fill="#e6edf3">Upload</text>
+    <text x="160" y="196" font-size="13" fill="#9198a1">audio or video</text>
+    <text x="86" y="234" font-size="12.5" fill="#58a6ff">STEP 1 · user input</text>
+
+    <rect x="300" y="130" width="200" height="120" rx="14" fill="rgba(63,185,80,.1)" stroke="rgba(63,185,80,.5)"/>
+    <g transform="translate(346,176)"><rect x="-20" y="-16" width="40" height="32" rx="5" fill="#3fb950"/><rect x="-13" y="-9" width="26" height="18" rx="3" fill="#0d1117"/></g>
+    <text x="400" y="172" font-size="16" font-weight="600" fill="#e6edf3">FFmpeg</text>
+    <text x="400" y="196" font-size="13" fill="#9198a1">extract audio</text>
+    <text x="326" y="234" font-size="12.5" fill="#3fb950">STEP 2 · local tool</text>
+
+    <rect x="540" y="130" width="200" height="120" rx="14" fill="rgba(63,185,80,.1)" stroke="rgba(63,185,80,.5)"/>
+    <g transform="translate(586,176)" fill="#3fb950">
+      <rect x="-4" y="-24" width="8" height="26" rx="4"/>
+      <path d="M -16 -4 a 16 16 0 0 0 32 0" fill="none" stroke="#3fb950" stroke-width="5"/>
+      <rect x="-4" y="14" width="8" height="14" rx="3"/>
+    </g>
+    <text x="640" y="172" font-size="16" font-weight="600" fill="#e6edf3">Whisper</text>
+    <text x="640" y="196" font-size="13" fill="#9198a1">speech → text</text>
+    <text x="566" y="234" font-size="12.5" fill="#3fb950">STEP 3 · local AI</text>
+
+    <rect x="780" y="130" width="200" height="120" rx="14" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.5)"/>
+    <g transform="translate(826,176)"><circle r="20" fill="rgba(188,140,255,.25)" stroke="#bc8cff"/><text y="7" font-size="20" text-anchor="middle" fill="#bc8cff">✦</text></g>
+    <text x="880" y="172" font-size="16" font-weight="600" fill="#e6edf3">Text AI #1</text>
+    <text x="880" y="196" font-size="13" fill="#9198a1">summarize</text>
+    <text x="806" y="234" font-size="12.5" fill="#bc8cff">STEP 4 · API call</text>
+
+    <rect x="1020" y="130" width="130" height="120" rx="14" fill="rgba(240,136,62,.1)" stroke="rgba(240,136,62,.5)"/>
+    <text x="1085" y="184" font-size="26" text-anchor="middle">🔀</text>
+    <text x="1085" y="216" font-size="13" fill="#f0883e" text-anchor="middle">branch</text>
+    <text x="1032" y="234" font-size="12.5" fill="#f0883e">logic</text>
+  </g>
+
+  <!-- connectors row1 -->
+  <g stroke="#58a6ff" stroke-width="2.5" fill="none" marker-end="url(#ar)">
+    <path d="M 262 190 L 296 190"/>
+    <path d="M 502 190 L 536 190"/>
+  </g>
+  <g stroke="#bc8cff" stroke-width="2.5" fill="none" marker-end="url(#ar2)">
+    <path d="M 742 190 L 776 190"/>
+    <path d="M 982 190 L 1016 190"/>
+  </g>
+
+  <!-- row 2 -->
+  <g>
+    <rect x="60" y="330" width="200" height="120" rx="14" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.5)"/>
+    <g transform="translate(106,376)"><circle r="20" fill="rgba(188,140,255,.25)" stroke="#bc8cff"/><text y="7" font-size="20" text-anchor="middle" fill="#bc8cff">✦</text></g>
+    <text x="160" y="372" font-size="16" font-weight="600" fill="#e6edf3">Text AI #2</text>
+    <text x="160" y="396" font-size="13" fill="#9198a1">chapters</text>
+    <text x="86" y="434" font-size="12.5" fill="#bc8cff">STEP 5 · API call</text>
+
+    <rect x="300" y="330" width="200" height="120" rx="14" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.5)"/>
+    <g transform="translate(346,376)"><circle r="20" fill="rgba(188,140,255,.25)" stroke="#bc8cff"/><text y="7" font-size="20" text-anchor="middle" fill="#bc8cff">✦</text></g>
+    <text x="400" y="372" font-size="16" font-weight="600" fill="#e6edf3">Text AI #3</text>
+    <text x="400" y="396" font-size="13" fill="#9198a1">blog post</text>
+    <text x="326" y="434" font-size="12.5" fill="#bc8cff">STEP 6 · API call</text>
+
+    <rect x="540" y="330" width="200" height="120" rx="14" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.5)"/>
+    <g transform="translate(586,376)"><circle r="20" fill="rgba(188,140,255,.25)" stroke="#bc8cff"/><text y="7" font-size="20" text-anchor="middle" fill="#bc8cff">✦</text></g>
+    <text x="640" y="372" font-size="16" font-weight="600" fill="#e6edf3">Text AI #4</text>
+    <text x="640" y="396" font-size="13" fill="#9198a1">social captions</text>
+    <text x="566" y="434" font-size="12.5" fill="#bc8cff">STEP 7 · API call</text>
+
+    <rect x="780" y="330" width="200" height="120" rx="14" fill="rgba(247,120,186,.12)" stroke="rgba(247,120,186,.5)"/>
+    <g transform="translate(826,376)"><circle r="20" fill="rgba(247,120,186,.2)" stroke="#f778ba"/><text y="7" font-size="19" text-anchor="middle" fill="#f778ba">🖼</text></g>
+    <text x="880" y="372" font-size="16" font-weight="600" fill="#e6edf3">Image AI</text>
+    <text x="880" y="396" font-size="13" fill="#9198a1">1 per post</text>
+    <text x="806" y="434" font-size="12.5" fill="#f778ba">STEP 8 · API call</text>
+
+    <rect x="1020" y="330" width="130" height="120" rx="14" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.5)"/>
+    <text x="1085" y="384" font-size="13" fill="#bc8cff" text-anchor="middle" font-weight="600">Text AI #5</text>
+    <text x="1085" y="406" font-size="13" fill="#9198a1" text-anchor="middle">newsletter</text>
+    <text x="1085" y="434" font-size="12.5" fill="#bc8cff" text-anchor="middle">STEP 9</text>
+  </g>
+
+  <g stroke="#bc8cff" stroke-width="2.5" fill="none" marker-end="url(#ar2)">
+    <path d="M 262 390 L 296 390"/><path d="M 502 390 L 536 390"/><path d="M 742 390 L 776 390"/><path d="M 982 390 L 1016 390"/>
+  </g>
+
+  <!-- loop back connector from branch to row2 -->
+  <path d="M 1085 252 L 1085 300 L 160 300 L 160 326" stroke="#f0883e" stroke-width="2.5" fill="none" marker-end="url(#ar3)"/>
+
+  <!-- output package -->
+  <rect x="60" y="510" width="1090" height="140" rx="16" fill="#1c2330" stroke="#f0883e" stroke-width="2"/>
+  <text x="90" y="548" font-size="18" font-weight="700" fill="#f0883e">📦 STEP 10 — the package (not one answer)</text>
+  <g font-size="14">
+    <rect x="90" y="566" width="150" height="34" rx="8" fill="#21262d" stroke="#2d333b"/><text x="165" y="588" fill="#c9d1d9" text-anchor="middle">📝 Transcript</text>
+    <rect x="252" y="566" width="150" height="34" rx="8" fill="#21262d" stroke="#2d333b"/><text x="327" y="588" fill="#c9d1d9" text-anchor="middle">📋 Show notes</text>
+    <rect x="414" y="566" width="170" height="34" rx="8" fill="#21262d" stroke="#2d333b"/><text x="499" y="588" fill="#c9d1d9" text-anchor="middle">⏱️ Chapter markers</text>
+    <rect x="596" y="566" width="150" height="34" rx="8" fill="#21262d" stroke="#2d333b"/><text x="671" y="588" fill="#c9d1d9" text-anchor="middle">🌐 Blog post</text>
+    <rect x="758" y="566" width="180" height="34" rx="8" fill="#21262d" stroke="#2d333b"/><text x="848" y="588" fill="#c9d1d9" text-anchor="middle">📣 3–4 social posts</text>
+    <rect x="950" y="566" width="90" height="34" rx="8" fill="#21262d" stroke="#2d333b"/><text x="995" y="588" fill="#c9d1d9" text-anchor="middle">🖼 Images</text>
+    <rect x="1052" y="566" width="80" height="34" rx="8" fill="#21262d" stroke="#2d333b"/><text x="1092" y="588" fill="#c9d1d9" text-anchor="middle">✉️ Email</text>
+  </g>
+  <text x="90" y="632" font-size="14" fill="#9198a1">no single prompt produces all of this, consistently, in one click.</text>
+
+  <!-- legend -->
+  <g font-size="13">
+    <rect x="60" y="672" width="14" height="14" rx="3" fill="rgba(63,185,80,.5)"/><text x="82" y="684" fill="#9198a1">local tool / local AI</text>
+    <rect x="300" y="672" width="14" height="14" rx="3" fill="rgba(188,140,255,.5)"/><text x="322" y="684" fill="#9198a1">text AI API</text>
+    <rect x="470" y="672" width="14" height="14" rx="3" fill="rgba(247,120,186,.5)"/><text x="492" y="684" fill="#9198a1">image AI API</text>
+    <rect x="640" y="672" width="14" height="14" rx="3" fill="rgba(88,166,255,.5)"/><text x="662" y="684" fill="#9198a1">user input</text>
+    <rect x="810" y="672" width="14" height="14" rx="3" fill="rgba(240,136,62,.5)"/><text x="832" y="684" fill="#9198a1">logic / output</text>
+  </g>
+</svg>

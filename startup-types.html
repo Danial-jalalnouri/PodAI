@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Simple Apps to AI Pipelines — Startup Types Explained</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --panel:#161b22;
+    --panel2:#1c2330;
+    --border:#2d333b;
+    --text:#e6edf3;
+    --muted:#9198a1;
+    --accent:#58a6ff;
+    --green:#3fb950;
+    --orange:#f0883e;
+    --purple:#bc8cff;
+    --pink:#f778ba;
+    --red:#ff7b72;
+    --yellow:#d29922;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;
+    padding-bottom:80px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    background:linear-gradient(135deg,#0d1117 0%,#161b22 50%,#1a2233 100%);
+    border-bottom:1px solid var(--border);
+    padding:56px 24px 44px;
+    text-align:center;
+  }
+  header h1{
+    font-size:2.4rem;
+    letter-spacing:-0.5px;
+    margin-bottom:12px;
+  }
+  header h1 span{color:var(--accent)}
+  header p{
+    color:var(--muted);
+    max-width:760px;
+    margin:0 auto;
+    font-size:1.05rem;
+  }
+  .badge{
+    display:inline-block;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--accent);
+    padding:4px 14px;
+    border-radius:999px;
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    margin-bottom:18px;
+  }
+
+  /* ---------- Layout ---------- */
+  main{max-width:1000px;margin:0 auto;padding:0 20px}
+  nav.toc{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,17,23,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+    padding:10px 16px;
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    margin-bottom:36px;
+  }
+  nav.toc a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:0.82rem;
+    padding:5px 11px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:var(--panel);
+    transition:.15s;
+  }
+  nav.toc a:hover{color:var(--text);border-color:var(--accent)}
+
+  /* ---------- Cards / sections ---------- */
+  section{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:32px 30px;
+    margin-bottom:34px;
+    scroll-margin-top:70px;
+  }
+  .step-no{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--accent);color:#04121f;
+    font-weight:700;font-size:0.95rem;
+    margin-right:10px;
+  }
+  h2{font-size:1.5rem;margin-bottom:6px;display:flex;align-items:center}
+  h3{font-size:1.08rem;margin:26px 0 10px;color:var(--accent)}
+  h4{font-size:0.95rem;margin:16px 0 6px;color:var(--purple)}
+  p{margin-bottom:12px;color:#c9d1d9}
+  ul,ol{margin:0 0 14px 22px;color:#c9d1d9}
+  li{margin-bottom:6px}
+  code{
+    background:#04121f;
+    border:1px solid var(--border);
+    padding:1px 6px;border-radius:5px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:0.85em;color:var(--orange);
+  }
+  .tag{
+    display:inline-block;font-size:0.72rem;font-weight:600;
+    padding:2px 9px;border-radius:999px;margin-right:6px;
+    text-transform:uppercase;letter-spacing:.6px;
+  }
+  .tag.local{background:rgba(63,185,80,.15);color:var(--green);border:1px solid rgba(63,185,80,.4)}
+  .tag.api{background:rgba(188,140,255,.15);color:var(--purple);border:1px solid rgba(188,140,255,.4)}
+  .tag.simple{background:rgba(88,166,255,.15);color:var(--accent);border:1px solid rgba(88,166,255,.4)}
+  .tag.pipeline{background:rgba(240,136,62,.15);color:var(--orange);border:1px solid rgba(240,136,62,.4)}
+  .tag.replaceable{background:rgba(255,123,114,.15);color:var(--red);border:1px solid rgba(255,123,114,.4)}
+
+  .callout{
+    border-left:4px solid var(--accent);
+    background:rgba(88,166,255,.07);
+    padding:14px 18px;border-radius:0 8px 8px 0;
+    margin:18px 0;font-size:0.95rem;
+  }
+  .callout.warn{border-color:var(--red);background:rgba(255,123,114,.07)}
+  .callout.good{border-color:var(--green);background:rgba(63,185,80,.07)}
+  .callout.money{border-color:var(--yellow);background:rgba(210,153,34,.08)}
+
+  /* ---------- Flow diagram ---------- */
+  .flow{
+    display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;
+    margin:18px 0 8px;
+  }
+  .flow .node{
+    flex:1 1 130px;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 8px;
+    text-align:center;
+    font-size:0.8rem;
+    line-height:1.35;
+  }
+  .flow .node b{display:block;font-size:0.84rem;margin-bottom:3px}
+  .flow .arrow{
+    align-self:center;color:var(--muted);font-size:1.1rem;
+  }
+  .node.n-local{border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.08)}
+  .node.n-api{border-color:rgba(188,140,255,.5);background:rgba(188,140,255,.08)}
+  .node.n-user{border-color:rgba(88,166,255,.5);background:rgba(88,166,255,.08)}
+  .node.n-out{border-color:rgba(240,136,62,.5);background:rgba(240,136,62,.08)}
+  .legend{font-size:0.78rem;color:var(--muted);margin-bottom:6px}
+  .legend i{
+    display:inline-block;width:11px;height:11px;border-radius:3px;
+    margin:0 5px 0 14px;vertical-align:-1px;border:1px solid var(--border);
+  }
+  .legend i.l{background:rgba(63,185,80,.35)}
+  .legend i.a{background:rgba(188,140,255,.35)}
+  .legend i.u{background:rgba(88,166,255,.35)}
+  .legend i.o{background:rgba(240,136,62,.35)}
+
+  /* ---------- Comparison table ---------- */
+  table{
+    width:100%;border-collapse:collapse;margin:16px 0;font-size:0.9rem;
+  }
+  th,td{
+    border:1px solid var(--border);padding:10px 12px;text-align:left;
+    vertical-align:top;
+  }
+  th{background:var(--panel2);color:var(--text);font-size:0.82rem;text-transform:uppercase;letter-spacing:.5px}
+  td{color:#c9d1d9}
+  tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+
+  /* ---------- Section screenshots ---------- */
+  .shot{
+    margin:22px 0 6px;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .shot img{
+    display:block;width:100%;height:auto;
+    border-bottom:1px solid var(--border);
+  }
+  .shot figcaption{
+    font-size:0.82rem;color:var(--muted);
+    padding:10px 16px;text-align:center;
+  }
+  .shot figcaption b{color:var(--accent);font-weight:600}
+
+  /* ---------- Chat mock ---------- */
+  .chat{
+    background:#04121f;border:1px solid var(--border);border-radius:10px;
+    padding:16px;margin:16px 0;font-size:0.9rem;
+  }
+  .chat .msg{margin-bottom:10px;display:flex;gap:10px}
+  .chat .who{
+    flex:0 0 54px;font-size:0.72rem;text-transform:uppercase;
+    letter-spacing:.6px;color:var(--muted);padding-top:3px;
+  }
+  .chat .bubble{
+    background:var(--panel2);border:1px solid var(--border);
+    padding:9px 13px;border-radius:8px;flex:1;
+  }
+  .chat .me .bubble{background:rgba(88,166,255,.1);border-color:rgba(88,166,255,.35)}
+  .chat .ai .bubble{background:rgba(63,185,80,.07);border-color:rgba(63,185,80,.3)}
+
+  /* ---------- Pipeline (podai) ---------- */
+  .pipe{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;margin:18px 0;
+  }
+  .pipe .stage{
+    background:var(--panel2);border:1px solid var(--border);
+    border-radius:10px;padding:14px 12px;position:relative;
+  }
+  .pipe .stage .num{
+    font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;
+  }
+  .pipe .stage b{display:block;font-size:0.9rem;margin:4px 0 5px}
+  .pipe .stage span{font-size:0.78rem;color:var(--muted);display:block}
+  .pipe .stage.s-local{border-top:3px solid var(--green)}
+  .pipe .stage.s-api{border-top:3px solid var(--purple)}
+  .pipe .stage.s-out{border-top:3px solid var(--orange)}
+
+  .outputs{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;margin:16px 0;
+  }
+  .outputs .o{
+    background:var(--panel2);border:1px solid var(--border);
+    border-radius:9px;padding:13px 15px;font-size:0.87rem;
+  }
+  .outputs .o b{display:block;color:var(--accent);margin-bottom:4px;font-size:0.92rem}
+  .outputs .o small{color:var(--muted);display:block;margin-top:6px;font-size:0.78rem}
+
+  /* ---------- Ladder ---------- */
+  .ladder{counter-reset:rung;margin:20px 0 6px}
+  .rung{
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--panel2);border:1px solid var(--border);
+    border-radius:10px;padding:15px 18px;margin-bottom:10px;
+  }
+  .rung .lvl{
+    flex:0 0 44px;height:44px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:1.05rem;color:#04121f;
+  }
+  .rung:nth-child(1) .lvl{background:var(--accent)}
+  .rung:nth-child(2) .lvl{background:var(--green)}
+  .rung:nth-child(3) .lvl{background:var(--yellow)}
+  .rung:nth-child(4) .lvl{background:var(--orange)}
+  .rung:nth-child(5) .lvl{background:var(--purple)}
+  .rung:nth-child(6) .lvl{background:var(--pink)}
+  .rung h4{margin:0 0 3px;color:var(--text);font-size:0.98rem}
+  .rung p{margin:0;font-size:0.87rem;color:var(--muted)}
+
+  /* ---------- Money section ---------- */
+  .tbl-wrap{overflow-x:auto}
+  .bars{margin:16px 0 26px}
+  .bar-row{
+    display:flex;align-items:center;gap:12px;margin-bottom:9px;font-size:0.88rem;
+  }
+  .bar-row .lbl{flex:0 0 230px;color:#c9d1d9}
+  .bar-track{flex:1;height:22px;background:#21262d;border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px}
+  .bar-row .val{flex:0 0 92px;text-align:right;color:var(--text);font-weight:600;font-size:0.85rem}
+  .b1{background:#58a6ff}
+  .b2{background:#bc8cff}
+  .b3{background:#ff7b72}
+  .b4{background:#3fb950}
+  .b6{background:#f0883e}
+  .pos{color:var(--green)}
+
+  .dots{letter-spacing:2px;white-space:nowrap}
+  .dots .on{color:#3fb950}
+  .dots .off{color:#30363d}
+  td.total{font-weight:700;color:var(--text)}
+
+  .verdicts{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+    gap:12px;margin:18px 0;
+  }
+  .verdict{
+    background:var(--panel2);border:1px solid var(--border);
+    border-radius:10px;padding:16px 17px;
+  }
+  .verdict .emoji{font-size:1.5rem;display:block;margin-bottom:7px}
+  .verdict h4{margin:0 0 6px;font-size:0.99rem;color:var(--text)}
+  .verdict p{margin:0;font-size:0.85rem;color:var(--muted)}
+  .verdict.win{border-color:rgba(63,185,80,.55);background:rgba(63,185,80,.06)}
+  .verdict.bad{border-color:rgba(255,123,114,.45);background:rgba(255,123,114,.05)}
+  .verdict .tagline{
+    display:inline-block;margin-top:9px;font-size:0.74rem;font-weight:700;
+    letter-spacing:.8px;text-transform:uppercase;color:var(--green);
+  }
+  .verdict.bad .tagline{color:var(--red)}
+
+  /* ---------- Q&A ---------- */
+  details{
+    background:var(--panel2);border:1px solid var(--border);
+    border-radius:10px;margin-bottom:10px;overflow:hidden;
+  }
+  details[open]{border-color:rgba(88,166,255,.45)}
+  summary{
+    cursor:pointer;padding:15px 18px;font-weight:600;font-size:0.97rem;
+    list-style:none;display:flex;justify-content:space-between;
+    align-items:center;gap:14px;color:var(--text);
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:1.35rem;font-weight:400;flex:0 0 auto}
+  details[open] summary::after{content:"–"}
+  summary:hover{background:rgba(88,166,255,.07)}
+  details .ans{
+    padding:14px 18px 17px;margin-top:0;
+    border-top:1px solid var(--border);
+    color:#c9d1d9;font-size:0.93rem;
+  }
+  details .ans b, details .ans strong{color:var(--text)}
+
+  /* ---------- Implementation section ---------- */
+  pre{
+    background:#04121f;border:1px solid var(--border);border-radius:9px;
+    padding:15px 17px;overflow-x:auto;margin:10px 0 20px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;font-size:0.82rem;
+    line-height:1.62;color:#c9d1d9;
+  }
+  pre .c{color:#6e7681;font-style:italic}
+  pre .k{color:#ff7b72}
+  pre .s{color:#a5d6ff}
+  pre .f{color:#d2a8ff}
+  pre .n{color:#79c0ff}
+  pre .g{color:#3fb950}
+  .stack{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+    gap:10px;margin:16px 0;
+  }
+  .stack .layer{
+    background:var(--panel2);border:1px solid var(--border);
+    border-radius:10px;padding:13px 15px;
+  }
+  .stack .layer .role{
+    font-size:0.7rem;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--muted);margin-bottom:5px;
+  }
+  .stack .layer b{display:block;font-size:0.95rem;margin-bottom:4px;color:var(--text)}
+  .stack .layer span{font-size:0.8rem;color:var(--muted);display:block}
+  .stack .layer.l-local{border-top:3px solid var(--green)}
+  .stack .layer.l-api{border-top:3px solid var(--purple)}
+  .stack .layer.l-app{border-top:3px solid var(--accent)}
+  .stack .layer.l-data{border-top:3px solid var(--orange)}
+
+  .stages{
+    display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px;
+    counter-reset:step;
+  }
+  .stages .st{
+    flex:1 1 104px;min-width:0;background:var(--panel2);border:1px solid var(--border);
+    border-radius:8px;padding:11px 6px 9px;text-align:center;font-size:0.75rem;
+    position:relative;
+  }
+  .stages .st b{display:block;font-size:0.8rem;margin-bottom:2px}
+  .stages .st i{font-style:normal;color:var(--muted);font-size:0.72rem}
+  .stages .st::after{
+    counter-increment:step;
+    content:counter(step);
+    position:absolute;top:-8px;right:-6px;
+    width:18px;height:18px;line-height:18px;
+    border-radius:50%;background:var(--accent);color:#04121f;
+    font-size:0.66rem;font-weight:700;font-style:normal;
+  }
+  .stages .st.done::after{background:var(--green)}
+  .stages .st.run::after{background:var(--accent)}
+  .stages .st.done{border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.08)}
+  .stages .st.run{border-color:rgba(88,166,255,.5);background:rgba(88,166,255,.08)}
+  .stages .st.fail{border-color:rgba(255,123,114,.5);background:rgba(255,123,114,.08)}
+
+  footer{
+    text-align:center;color:var(--muted);font-size:0.82rem;
+    border-top:1px solid var(--border);margin-top:50px;padding-top:24px;
+  }
+
+  @media (max-width:640px){
+    header h1{font-size:1.7rem}
+    section{padding:24px 18px}
+    .flow .arrow{transform:rotate(90deg);flex-basis:100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Startup Types · Step by Step</div>
+  <h1>From a Simple App to an <span>AI Pipeline</span></h1>
+  <p>
+    A guided tour through six levels of startup complexity — starting with apps that need
+    <b>no AI at all</b>, moving through single-call <b>AI wrappers</b>, and ending with a real
+    multi-stage pipeline (<b>PodAI</b>) that mixes local tools, local AI, and several different
+    AI API calls to produce something no single prompt can.
+  </p>
+</header>
+
+<main>
+
+  <nav class="toc">
+    <a href="#tiers">The 6 Tiers</a>
+    <a href="#s1">1 · No AI App</a>
+    <a href="#s2">2 · AI Wrapper</a>
+    <a href="#s3">3 · Wrapper (video)</a>
+    <a href="#s4">4 · Local-only</a>
+    <a href="#replaceable">Replaceable by a Prompt?</a>
+    <a href="#pipeline">5 · AI Pipeline</a>
+    <a href="#podai">6 · PodAI</a>
+    <a href="#build">⚙️ How PodAI Is Built</a>
+    <a href="#money">💰 Price &amp; Earnings</a>
+    <a href="#qa">❓ Q&amp;A</a>
+    <a href="#summary">Summary</a>
+  </nav>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section id="tiers">
+    <h2><span class="step-no">★</span>The Big Picture</h2>
+    <p>
+      Not every startup needs the same amount of AI. In fact, the easiest way to understand modern
+      products is to sort them by <b>how much work happens between the user's action and the final result</b>.
+    </p>
+
+    <div class="ladder">
+      <div class="rung">
+        <div class="lvl">1</div>
+        <div>
+          <h4>Plain app — no AI at all</h4>
+          <p>A language-learning app with courses, flashcards and audio files stored in the app. Built with an agent like OpenCode, zero AI inside.</p>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="lvl">2</div>
+        <div>
+          <h4>AI wrapper — text in, text out</h4>
+          <p>Same language app, but now it calls an AI API to chat with you, correct you, and generate lessons. One AI call inside a normal app.</p>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="lvl">3</div>
+        <div>
+          <h4>AI wrapper — media in, media out</h4>
+          <p>Upload a video → send it (via prompt) to a video AI → download the subtitled video. Same "wrapper" idea, heavier I/O.</p>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="lvl">4</div>
+        <div>
+          <h4>Local-only version — same feature, no API bill</h4>
+          <p>Same subtitle feature, but built with <b>FFmpeg + Whisper</b> running on your own machine. Same output, way lower cost.</p>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="lvl">5</div>
+        <div>
+          <h4>AI pipeline — many steps, many kinds of AI</h4>
+          <p>Local tools + local AI + text AI + image AI chained together to produce a <b>package</b> of outputs, not one answer.</p>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="lvl">6</div>
+        <div>
+          <h4>Real example — PodAI</h4>
+          <p>One podcast episode in → transcript, show notes, chapters, blog post, 4 social posts with images, and a newsletter blurb out.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Rule of thumb:</b> levels 1–4 are <i>single-purpose apps</i> (one action → one result).
+      Levels 5–6 are <i>pipelines</i> (one action → a whole set of results that would take hours by hand).
+    </div>
+  </section>
+
+  <!-- ================= 1. NO AI ================= -->
+  <section id="s1">
+    <h2><span class="step-no">1</span>Startup with NO AI Integration</h2>
+    <div>
+      <span class="tag simple">Built with agents</span>
+      <span class="tag local">No AI cost</span>
+    </div>
+
+    <p style="margin-top:14px">
+      <b>The idea:</b> a language-learning app that contains <i>all of its resources inside the app</i> —
+      vocabulary lists, grammar lessons, dialogues, pronunciation audio, flashcards, quizzes.
+      There is <b>no AI model</b> running anywhere: not on your server, not via API.
+    </p>
+
+    <figure class="shot">
+      <img src="img/s1-language-app.svg" alt="Mockup of a language learning app with flashcards, courses and progress stats — no AI chat anywhere">
+      <figcaption><b>Sample app:</b> LinguaDeck — courses, flashcards, audio and quizzes, all stored in the app. No AI inside.</figcaption>
+    </figure>
+
+    <h3>What it contains</h3>
+    <ul>
+      <li><b>Courses & lessons</b> — written content (JSON/Markdown/SQLite) prepared once.</li>
+      <li><b>Audio files</b> — native-speaker recordings shipped with the app or downloaded once.</li>
+      <li><b>Flashcard / quiz engine</b> — plain logic (spaced repetition like SM-2 is just math).</li>
+      <li><b>Progress tracking</b> — a normal database.</li>
+    </ul>
+
+    <h3>How it's built</h3>
+    <p>
+      This is exactly the kind of project an <b>AI coding agent (OpenCode, Claude Code, etc.)</b> can
+      generate almost entirely: you describe the screens, the data model and the study logic, and the
+      agent writes the frontend, backend and seed content. The <i>product itself contains no AI</i> —
+      the AI was only used during <b>development</b>.
+    </p>
+
+    <div class="flow">
+      <div class="node n-user"><b>User</b>opens lesson, taps flashcards</div>
+      <div class="arrow">→</div>
+      <div class="node"><b>App logic</b>quizzes, scoring, SRS schedule</div>
+      <div class="arrow">→</div>
+      <div class="node n-local"><b>Stored content</b>lessons + audio files</div>
+      <div class="arrow">→</div>
+      <div class="node n-out"><b>Result</b>learn Spanish 🇪🇸</div>
+    </div>
+    <div class="legend"><i class="u"></i>user <i class="l"></i>local / stored <i class="o"></i>output</div>
+
+    <div class="callout good">
+      <b>Pros:</b> zero API cost per user, works offline, predictable, fast, no rate limits.
+      <b>Cons:</b> content is fixed — if a user asks "explain this to me in my own words", you can't.
+    </div>
+  </section>
+
+  <!-- ================= 2. AI WRAPPER (text) ================= -->
+  <section id="s2">
+    <h2><span class="step-no">2</span>Same Startup + AI Integration → an "AI Wrapper"</h2>
+    <div>
+      <span class="tag api">AI API call</span>
+      <span class="tag simple">One call</span>
+      <span class="tag replaceable">Prompt-replaceable</span>
+    </div>
+
+    <p style="margin-top:14px">
+      <b>The idea:</b> the same language-learning app, but now it also has an AI tutor inside.
+      When the user says "teach me French" or "correct my sentence", the app sends a
+      <b>prompt</b> to an AI API (GPT, Claude, Gemini…) and shows the reply.
+    </p>
+
+    <figure class="shot">
+      <img src="img/s2-ai-tutor.svg" alt="Mockup of the same language app with an added AI tutor chat panel calling a text AI API">
+      <figcaption><b>Sample app:</b> LinguaDeck + AI Tutor — same local resources on the left, a chat powered by a text AI API on the right.</figcaption>
+    </figure>
+
+    <h3>What changed</h3>
+    <ul>
+      <li>✅ Still has all the local resources (courses, audio, flashcards).</li>
+      <li>➕ Adds a chat tutor, grammar corrections, generated exercises, role-play dialogues.</li>
+      <li>💰 Every interaction now costs money — a fraction of a cent per request, but it multiplies.</li>
+    </ul>
+
+    <h3>Architecture</h3>
+    <div class="flow">
+      <div class="node n-user"><b>User</b>"teach me 20 words about cooking"</div>
+      <div class="arrow">→</div>
+      <div class="node"><b>Your app</b>builds the prompt + system instructions</div>
+      <div class="arrow">→</div>
+      <div class="node n-api"><b>AI API</b>text → text generation</div>
+      <div class="arrow">→</div>
+      <div class="node n-out"><b>Result</b>lesson shown in the app</div>
+    </div>
+    <div class="legend"><i class="u"></i>user <i class="a"></i>cloud AI API <i class="o"></i>output</div>
+
+    <div class="callout">
+      <b>Why it's called a "wrapper":</b> you are <i>wrapping</i> a general AI inside your own interface,
+      branding and flow. The intelligence is rented — your product is the shell around it.
+    </div>
+
+    <div class="chat">
+      <div class="msg me"><div class="who">User</div><div class="bubble">Teach me 10 Spanish words about ordering coffee ☕</div></div>
+      <div class="msg ai"><div class="who">AI API</div><div class="bubble">1. el café – the coffee · 2. la taza – the cup · 3. con leche – with milk · 4. sin azúcar – without sugar · 5. la cuenta – the bill …</div></div>
+      <div class="msg me"><div class="who">User</div><div class="bubble">Correct this: "Yo quiero un café con leche, por favor"</div></div>
+      <div class="msg ai"><div class="who">AI API</div><div class="bubble">✅ Perfect! Your sentence is correct and natural.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 3. AI WRAPPER (video) ================= -->
+  <section id="s3">
+    <h2><span class="step-no">3</span>AI Wrapper #2 — Auto-Subtitle a Video</h2>
+    <div>
+      <span class="tag api">AI API call</span>
+      <span class="tag simple">Media in → media out</span>
+      <span class="tag replaceable">Prompt-replaceable</span>
+    </div>
+
+    <p style="margin-top:14px">
+      <b>The idea:</b> a website where you <b>upload a video</b>, press a button, and
+      <b>download the same video with subtitles burned in</b>.
+    </p>
+
+    <figure class="shot">
+      <img src="img/s3-subtitle-ai.svg" alt="Mockup of a video subtitle website with an upload dropzone, AI generate button and a preview showing burned-in subtitles">
+      <figcaption><b>Sample app:</b> Subly — upload a video, send it with a prompt to a video AI API, download the subtitled result.</figcaption>
+    </figure>
+
+    <h3>How it works (the "wrapper" way)</h3>
+    <ol>
+      <li>User uploads a video file.</li>
+      <li>Your server sends the video + a prompt ("add subtitles to this video, in English") to a
+          <b>video AI service</b> (an API that accepts video and returns video).</li>
+      <li>The AI returns a new video with subtitles.</li>
+      <li>You give the user a download link.</li>
+    </ol>
+
+    <div class="flow">
+      <div class="node n-user"><b>Upload</b>video.mp4</div>
+      <div class="arrow">→</div>
+      <div class="node n-api"><b>Video AI API</b>prompt: "add subtitles"</div>
+      <div class="arrow">→</div>
+      <div class="node n-api"><b>AI returns</b>new video with subs</div>
+      <div class="arrow">→</div>
+      <div class="node n-out"><b>Download</b>video_subs.mp4</div>
+    </div>
+    <div class="legend"><i class="u"></i>user <i class="a"></i>cloud AI API <i class="o"></i>output</div>
+
+    <div class="callout warn">
+      <b>The catch:</b> video APIs are <i>expensive</i> — you pay per minute of video, often cents up to
+      a dollar per minute. Uploading and processing is slow, and you're fully dependent on one provider.
+    </div>
+  </section>
+
+  <!-- ================= 4. LOCAL ONLY ================= -->
+  <section id="s4">
+    <h2><span class="step-no">4</span>Same Feature, Built Locally — FFmpeg + Whisper</h2>
+    <div>
+      <span class="tag local">100% local</span>
+      <span class="tag local">No API bill</span>
+      <span class="tag simple">Same output</span>
+    </div>
+
+    <p style="margin-top:14px">
+      <b>The idea:</b> the exact same "video → subtitled video" product, but instead of paying an AI API,
+      we run open-source tools <b>on our own machine/server</b>:
+    </p>
+
+    <figure class="shot">
+      <img src="img/s4-subtitle-local.svg" alt="Mockup of a local subtitling tool showing a terminal running ffmpeg and whisper commands and a cost comparison of $0.84 versus $0.00">
+      <figcaption><b>Sample app:</b> Subly Local Edition — the same feature, but FFmpeg + Whisper run on your own machine. $0.00 in API fees.</figcaption>
+    </figure>
+
+    <h3>The two tools</h3>
+    <ul>
+      <li><b>Whisper</b> (OpenAI's open-source model) — listens to the audio and produces text with timestamps.
+          It runs locally on a GPU/CPU. It <i>is</i> AI, but you own it: <b>$0 per transcription</b>.</li>
+      <li><b>FFmpeg</b> — the universal video toolbox. Extracts audio, cuts video, and burns subtitles
+          onto the frames (<code>ffmpeg -i in.mp4 -vf "subtitles=subs.srt" out.mp4</code>).</li>
+    </ul>
+
+    <h3>Step by step</h3>
+    <ol>
+      <li><b>Extract audio:</b> <code>ffmpeg -i video.mp4 -vn audio.wav</code></li>
+      <li><b>Transcribe:</b> <code>whisper audio.wav --model small --output_format srt</code> →
+          gives <code>audio.srt</code> with time-coded lines.</li>
+      <li><b>Burn subtitles in:</b>
+          <code>ffmpeg -i video.mp4 -vf subtitles=audio.srt -c:a copy out.mp4</code></li>
+      <li><b>Deliver</b> the finished file to the user.</li>
+    </ol>
+
+    <div class="flow">
+      <div class="node n-user"><b>Upload</b>video.mp4</div>
+      <div class="arrow">→</div>
+      <div class="node n-local"><b>FFmpeg</b>extract audio</div>
+      <div class="arrow">→</div>
+      <div class="node n-local"><b>Whisper</b>local AI → .srt</div>
+      <div class="arrow">→</div>
+      <div class="node n-local"><b>FFmpeg</b>burn subtitles</div>
+      <div class="arrow">→</div>
+      <div class="node n-out"><b>Download</b>video_subs.mp4</div>
+    </div>
+    <div class="legend"><i class="u"></i>user <i class="l"></i>local tools / local AI <i class="o"></i>output</div>
+
+    <div class="callout money">
+      <b>Price difference:</b><br>
+      • <b>Wrapper version:</b> pay per minute to a video AI API → costs scale with every user.<br>
+      • <b>Local version:</b> you pay once for a server/GPU → costs stay nearly flat as you grow.
+      This is how you <b>reduce the price</b> (and keep the margin).
+    </div>
+
+    <div class="callout">
+      Note: Whisper <i>is</i> an AI model — but it's <b>local AI</b>, not an <b>AI API integration</b>.
+      The product has no cloud AI dependency, so we count it in the "no AI integration / local" family.
+    </div>
+  </section>
+
+  <!-- ================= REPLACEABLE ================= -->
+  <section id="replaceable">
+    <h2><span class="step-no">!</span>Honest Check: Can a Simple ChatGPT Prompt Replace Them?</h2>
+    <div>
+      <span class="tag replaceable">Levels 1–4 are vulnerable</span>
+    </div>
+
+    <figure class="shot">
+      <img src="img/replaceable-chat.svg" alt="Mockup of a plain chat window where three prompts replace all four earlier startups">
+      <figcaption><b>The uncomfortable truth:</b> each of the first four startups collapses into a single message in a plain chat window.</figcaption>
+    </figure>
+
+    <p style="margin-top:14px">
+      Be brutally honest about the first four types. In almost every case, <b>a plain ChatGPT
+      conversation can do the same thing</b>:
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Startup</th><th>What the user wants</th><th>The one-line prompt that does it</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 · Language app (no AI)</td>
+          <td>Learn a language, drill vocabulary</td>
+          <td><code>"Teach me Spanish, quiz me every 5 words"</code></td>
+        </tr>
+        <tr>
+          <td>2 · AI-wrapper language app</td>
+          <td>Tutor, corrections, generated lessons</td>
+          <td><code>"Be my Spanish tutor, correct my sentences"</code></td>
+        </tr>
+        <tr>
+          <td>3 · AI-wrapper subtitle site</td>
+          <td>Subtitled video</td>
+          <td>(in a chat that accepts files) <code>"Add English subtitles to this video"</code></td>
+        </tr>
+        <tr>
+          <td>4 · Local FFmpeg/Whisper site</td>
+          <td>Subtitled video, cheaper</td>
+          <td><code>"Transcribe this audio and give me an SRT"</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn">
+      <b>So what's the point of these products?</b> They survive on <i>convenience</i>, not intelligence:<br>
+      • the user doesn't have to write a good prompt,<br>
+      • files are handled for them (upload, process, download),<br>
+      • the result is <b>structured, repeatable and branded</b> (the same course layout every time,
+      the same subtitle style every time).<br>
+      A prompt gives <i>an</i> answer; a product gives <i>the same answer, every time, in one click</i>.
+      That's real — but it's a <b>weak moat</b>. Anyone can rebuild it with a chat window.
+    </div>
+
+    <div class="callout good">
+      <b>The takeaway:</b> if your whole product = one prompt + one output, you're a feature, not a company.
+      To become hard to replace, you need <b>more than one step</b> — you need a <b>pipeline</b>.
+    </div>
+  </section>
+
+  <!-- ================= 5. PIPELINE ================= -->
+  <section id="pipeline">
+    <h2><span class="step-no">5</span>The Next Level — Startups Built on a Pipeline</h2>
+    <div>
+      <span class="tag pipeline">Multi-step</span>
+      <span class="tag local">Local tools</span>
+      <span class="tag local">Local AI</span>
+      <span class="tag api">Multiple AI calls</span>
+    </div>
+
+    <p style="margin-top:14px">
+      <b>The idea:</b> instead of one prompt → one answer, you build a <b>chain of steps</b> where each
+      step feeds the next. The chain can mix:
+    </p>
+
+    <ul>
+      <li>🔧 <b>Local tools</b> — FFmpeg (extract/cut/convert), file handling, databases.</li>
+      <li>🧠 <b>Local AI</b> — Whisper (speech → text) running on your own machine.</li>
+      <li>☁️ <b>Text AI API calls</b> — summarize, rewrite, extract chapters, write posts.</li>
+      <li>🎨 <b>Image AI API calls</b> — generate a picture for each social post.</li>
+      <li>🔀 <b>Branching logic</b> — if the input is video → extract audio first; if audio → skip.</li>
+    </ul>
+
+    <p>
+      The output is <b>a set of deliverables</b> — not one paragraph. And <b>that</b> is what a
+      ChatGPT prompt alone cannot reliably produce: a consistent, complete, multi-file package
+      produced the same way every single time.
+    </p>
+
+    <figure class="shot">
+      <img src="img/pipeline-diagram.svg" alt="Diagram of an AI pipeline: upload, ffmpeg, whisper, five text AI calls, an image AI call, branching logic and a packaged output">
+      <figcaption><b>What a pipeline looks like:</b> one input flowing through local tools, local AI and several different AI API calls into a package of outputs.</figcaption>
+    </figure>
+
+    <div class="callout good">
+      <b>Moat of a pipeline:</b> it's not "smarter AI" — it's <i>process</i>. The value is in the
+      orchestration: knowing the order, the prompts, the formats, the fallbacks, and the quality checks.
+    </div>
+  </section>
+
+  <!-- ================= 6. PODAI ================= -->
+  <section id="podai">
+    <h2><span class="step-no">6</span>Real Example — PodAI</h2>
+    <div>
+      <span class="tag pipeline">Full pipeline</span>
+      <span class="tag local">FFmpeg + Whisper</span>
+      <span class="tag api">Text AI + Image AI</span>
+    </div>
+
+    <p style="margin-top:14px">
+      <b>PodAI</b> is a website where a podcaster uploads <b>one episode</b> (audio <i>or</i> video) and
+      gets back a complete <b>content package</b> that would normally take hours to make by hand.
+    </p>
+
+    <figure class="shot">
+      <img src="img/podai-dashboard.svg" alt="Mockup of the PodAI dashboard showing the uploaded episode, the pipeline stages and seven output cards: transcript, show notes, chapters, blog post, social posts with images and newsletter">
+      <figcaption><b>Sample app:</b> PodAI — one episode uploaded at the top, the pipeline in the middle, and the full content package at the bottom.</figcaption>
+    </figure>
+
+    <h3>Step-by-step pipeline</h3>
+
+    <div class="pipe">
+      <div class="stage s-out">
+        <div class="num">Step 1 · Input</div>
+        <b>Upload episode</b>
+        <span>User drops episode.mp4 / episode.mp3</span>
+      </div>
+      <div class="stage s-local">
+        <div class="num">Step 2 · FFmpeg</div>
+        <b>Extract audio</b>
+        <span>Only if input is video: <code>ffmpeg -i ep.mp4 -vn ep.wav</code></span>
+      </div>
+      <div class="stage s-local">
+        <div class="num">Step 3 · Whisper (local AI)</div>
+        <b>Speech → text</b>
+        <span>Generates full transcript with timestamps (.srt)</span>
+      </div>
+      <div class="stage s-api">
+        <div class="num">Step 4 · Text AI #1</div>
+        <b>Summarize</b>
+        <span>Show notes + episode transcript cleanup</span>
+      </div>
+      <div class="stage s-api">
+        <div class="num">Step 5 · Text AI #2</div>
+        <b>Chapter markers</b>
+        <span>From the timed transcript → <code>03:12 — we talk about pricing</code></span>
+      </div>
+      <div class="stage s-api">
+        <div class="num">Step 6 · Text AI #3</div>
+        <b>Blog post (SEO)</b>
+        <span>Full article version of the episode</span>
+      </div>
+      <div class="stage s-api">
+        <div class="num">Step 7 · Text AI #4</div>
+        <b>Social captions</b>
+        <span>3–4 posts for X / LinkedIn / Instagram</span>
+      </div>
+      <div class="stage s-api">
+        <div class="num">Step 8 · Image AI</div>
+        <b>Post images</b>
+        <span>One generated image per social post</span>
+      </div>
+      <div class="stage s-api">
+        <div class="num">Step 9 · Text AI #5</div>
+        <b>Newsletter blurb</b>
+        <span>A paragraph for the email list</span>
+      </div>
+      <div class="stage s-out">
+        <div class="num">Step 10 · Output</div>
+        <b>Content package</b>
+        <span>One download / dashboard with everything</span>
+      </div>
+    </div>
+    <div class="legend"><i class="l"></i>local tools & local AI <i class="a"></i>AI API calls <i class="o"></i>input / output</div>
+
+    <h3>Why the input branch matters</h3>
+    <div class="flow">
+      <div class="node n-user"><b>Input file</b>audio or video?</div>
+      <div class="arrow">→</div>
+      <div class="node n-local"><b>Is it video?</b>FFmpeg extracts audio first</div>
+      <div class="arrow">→</div>
+      <div class="node n-local"><b>Whisper</b>audio → timed transcript</div>
+      <div class="arrow">→</div>
+      <div class="node n-api"><b>AI calls</b>×5 different prompts</div>
+      <div class="arrow">→</div>
+      <div class="node n-out"><b>Package</b>7+ deliverables</div>
+    </div>
+
+    <h3>The deliverables</h3>
+    <div class="outputs">
+      <div class="o">
+        <b>📝 Episode transcript</b>
+        Clean, readable, time-coded text of the whole episode.
+        <small>Source: Whisper output → cleaned by text AI</small>
+      </div>
+      <div class="o">
+        <b>📋 Show notes</b>
+        A summary of what the episode is about.
+        <small>Source: text AI call #1</small>
+      </div>
+      <div class="o">
+        <b>⏱️ Chapter markers</b>
+        <code>03:12 — we talk about pricing</code>
+        <small>Source: text AI call #2, reading the timed transcript</small>
+      </div>
+      <div class="o">
+        <b>🌐 Blog post (SEO)</b>
+        A full article version, keyword-friendly, ready to publish.
+        <small>Source: text AI call #3</small>
+      </div>
+      <div class="o">
+        <b>📣 3–4 social posts</b>
+        X / LinkedIn / Instagram captions — each with its own description.
+        <small>Source: text AI call #4</small>
+      </div>
+      <div class="o">
+        <b>🎨 Image per post</b>
+        A generated image matching each caption (Instagram needs visuals).
+        <small>Source: image AI call — one per post</small>
+      </div>
+      <div class="o">
+        <b>✉️ Newsletter paragraph</b>
+        One tight paragraph for the email list.
+        <small>Source: text AI call #5</small>
+      </div>
+    </div>
+
+    <h3>Inventory: everything mixed together</h3>
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Used in PodAI</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🔧 Local tool</td>
+          <td><b>FFmpeg</b></td>
+          <td>Extract audio from video input, convert formats</td>
+        </tr>
+        <tr>
+          <td>🧠 Local AI</td>
+          <td><b>Whisper</b></td>
+          <td>Speech-to-text with timestamps — runs free on your server</td>
+        </tr>
+        <tr>
+          <td>☁️ Text AI API</td>
+          <td>GPT / Claude / etc.</td>
+          <td>Show notes, chapters, blog post, social captions, newsletter</td>
+        </tr>
+        <tr>
+          <td>🎨 Image AI API</td>
+          <td>DALL·E / Stable Diffusion / etc.</td>
+          <td>One image per social post</td>
+        </tr>
+        <tr>
+          <td>🔀 Orchestration</td>
+          <td>Your app code</td>
+          <td>Runs steps in order, handles video vs audio branch, packages results</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout good">
+      <b>Why this is NOT replaceable by one prompt:</b><br>
+      • It needs <b>the actual media file</b> processed first (FFmpeg) before any prompt can exist.<br>
+      • It needs <b>an hour of audio transcribed</b> (Whisper) — you can't paste that into chat.<br>
+      • It makes <b>5+ different AI calls</b> with different prompts, formats and quality rules.<br>
+      • It generates <b>images</b> as well as text.<br>
+      • It produces <b>a consistent package</b>, every episode, in one click.<br>
+      A single prompt can write <i>a</i> show note. It cannot run your whole content factory.
+    </div>
+  </section>
+
+  <!-- ================= BUILD / IMPLEMENTATION ================= -->
+  <section id="build">
+    <h2><span class="step-no">⚙</span>How PodAI Is Built — The Simple Plan (v1, Node.js)</h2>
+    <div>
+      <span class="tag local">Node.js everywhere</span>
+      <span class="tag local">One process</span>
+      <span class="tag simple">Postgres only</span>
+      <span class="tag api">OpenRouter · text + images</span>
+    </div>
+
+    <p style="margin-top:14px">
+      This is the technical plan for the PodAI pipeline — deliberately <b>simplified</b>. The goal is
+      not a fancy architecture: it's a project that <b>one person can understand end to end</b>, run
+      with <b>one command on localhost</b>, and maintain in <b>one language: JavaScript</b>.
+    </p>
+
+    <div class="callout good">
+      <b>The six rules for v1:</b>
+      <ol style="margin-top:8px">
+        <li><b>Node.js everywhere</b> — backend <i>and</i> frontend are JavaScript. No Python anywhere,
+            no React, no build step.</li>
+        <li><b>One service</b> — a single Node process serves the pages, accepts uploads and runs the pipeline.</li>
+        <li><b>One database</b> — Postgres only. It doubles as the job queue. No Redis.</li>
+        <li><b>No Docker</b> — <code>npm install</code> then <code>npm start</code>. No containers to learn.</li>
+        <li><b>One AI provider — OpenRouter — for both text <i>and</i> images</b>, each on its own
+            cheapest model (DeepSeek/Qwen class for text, Recraft/Seedream class for images).</li>
+        <li><b>Files stay on our server</b> — a local <code>storage/</code> folder. No S3, no R2.</li>
+      </ol>
+    </div>
+
+    <h3>1 · What we dropped, and what replaces it</h3>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>The "full" version</th><th>Simple v1</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Next.js frontend + FastAPI backend<br><small style="color:var(--muted)">2 languages, 2 processes, 2 deployments</small></td>
+          <td><b>Node.js only:</b> Express + EJS templates + HTMX</td>
+          <td>Same language on both sides → you only ever think in JavaScript. One process serves everything.</td>
+        </tr>
+        <tr>
+          <td>Python + faster-whisper<br><small style="color:var(--muted)">a second runtime to install and maintain</small></td>
+          <td><b>Node.js Whisper</b> via <code>@huggingface/transformers</code> (ONNX)</td>
+          <td>Whisper runs inside your Node process — no Python, no venv, no pip.</td>
+        </tr>
+        <tr>
+          <td>Redis + Celery / BullMQ</td>
+          <td>A <b>jobs table in Postgres</b> (<code>FOR UPDATE SKIP LOCKED</code>)</td>
+          <td>Zero extra services to install, run or debug. The DB you already have is the queue.</td>
+        </tr>
+        <tr>
+          <td>docker-compose with 4 containers</td>
+          <td><code>npm start</code> — one terminal command</td>
+          <td>No Docker knowledge needed; the project runs on your laptop exactly like on a server.</td>
+        </tr>
+        <tr>
+          <td>S3 / Cloudflare R2</td>
+          <td>A local <code>storage/</code> folder + normal file responses</td>
+          <td>No SDK, no buckets, no credentials — and it works offline.</td>
+        </tr>
+        <tr>
+          <td>GPT-4 class text + DALL·E images<br><small style="color:var(--muted)">two providers, two bills</small></td>
+          <td><b>One OpenRouter key</b> → <code>/api/v1/chat/completions</code> for text
+              and <code>/api/v1/images</code> for images</td>
+          <td>One account, one bill, models swap with a string. Pick the cheapest model per task.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>2 · Architecture — one process</h3>
+    <div class="stack">
+      <div class="layer l-app">
+        <div class="role">Frontend (same language)</div>
+        <b>EJS + HTMX</b>
+        <span>Server-rendered HTML from JS templates, no build step. Progress polls every 2s.</span>
+      </div>
+      <div class="layer l-app">
+        <div class="role">Routes</div>
+        <b>Express</b>
+        <span>Upload, status, download — plain JavaScript handlers returning HTML</span>
+      </div>
+      <div class="layer l-data">
+        <div class="role">Worker</div>
+        <b>setInterval in the same process</b>
+        <span>Polls Postgres every 5s for queued jobs — no Redis, no second service</span>
+      </div>
+      <div class="layer l-data">
+        <div class="role">Database</div>
+        <b>Postgres + the pg driver</b>
+        <span>2 tables: episodes + outputs. Status, stages and checkpoints all live here.</span>
+      </div>
+      <div class="layer l-local">
+        <div class="role">Local tools</div>
+        <b>FFmpeg + Whisper in Node</b>
+        <span>ffmpeg as a CLI child process, whisper via ONNX — both run locally, both $0</span>
+      </div>
+      <div class="layer l-api">
+        <div class="role">AI (one provider)</div>
+        <b>OpenRouter</b>
+        <span>Text → <code>/chat/completions</code> · Images → <code>/api/v1/images</code></span>
+      </div>
+      <div class="layer l-data">
+        <div class="role">Storage</div>
+        <b>./storage on this server</b>
+        <span>uploads/ and artifacts/ — plain folders, plain files</span>
+      </div>
+      <div class="layer l-app">
+        <div class="role">How you run it</div>
+        <b>npm start</b>
+        <span>One command → http://127.0.0.1:3000</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Why one process is enough:</b> the pipeline is not real-time chat — it's a slow batch job
+      (minutes). A <code>setInterval</code> loop inside your web app is perfectly capable of picking up
+      jobs and processing them. Split into a separate worker process <b>only when</b> you need more
+      than one machine; the code doesn't change, you just start it twice.
+    </div>
+
+    <h3>3 · Project structure</h3>
+<pre><span class="c">podai/</span>
+├── <span class="f">package.json</span>          <span class="c"># deps: express ejs pg multer @huggingface/transformers</span>
+├── <span class="f">server.js</span>             <span class="c"># Express app + the background worker (one process, one file)</span>
+├── <span class="f">db.js</span>                 <span class="c"># pg Pool + 4 queries (claim job, save output, fail, status)</span>
+├── <span class="f">schema.sql</span>            <span class="c"># CREATE TABLE episodes, outputs</span>
+├── <span class="f">.env</span>                  <span class="c"># OPENROUTER_API_KEY · LLM_MODEL · IMAGE_MODEL · PORT</span>
+├── <span class="c">steps/</span>                <span class="c"># one file per pipeline step</span>
+│   ├── extract_audio.js  <span class="c"># ffmpeg (child_process.execFile)</span>
+│   ├── transcribe.js     <span class="c"># whisper running inside Node (local, $0)</span>
+│   ├── ai_text.js        <span class="c"># OpenRouter /api/v1/chat/completions</span>
+│   └── ai_image.js       <span class="c"># OpenRouter /api/v1/images</span>
+├── <span class="c">prompts/</span>              <span class="c"># plain .txt templates, edited by hand, versioned in git</span>
+│   ├── show_notes.txt · chapters.txt · blog_post.txt · social_posts.txt · newsletter.txt
+├── <span class="c">views/</span>                <span class="c"># EJS: index.ejs, episode.ejs, partials/status.ejs</span>
+├── <span class="c">public/</span>               <span class="c"># style.css + htmx.min.js (downloaded once, no CDN, no bundler)</span>
+├── <span class="c">storage/</span>              <span class="c"># everything lives here, on our disk</span>
+│   ├── uploads/{id}/source.mp4
+│   └── artifacts/{id}/audio.wav · transcript.srt · notes.md · image1.png …
+└── <span class="f">scripts/setup.sh</span>      <span class="c"># createdb + psql -f schema.sql</span></pre>
+
+    <h3>4 · Run it locally — no Docker, no Python</h3>
+<pre><span class="c"># 0. once: ffmpeg + postgres installed on your machine (brew/apt)</span>
+createdb podai
+psql podai -f schema.sql
+
+<span class="c"># 1. dependencies</span>
+npm install
+
+<span class="c"># 2. one command — pages, upload AND the worker</span>
+npm start                 <span class="c"># node server.js</span>
+<span class="g"># → http://127.0.0.1:3000  ·  that's the whole system</span></pre>
+    <p style="font-size:0.93rem">
+      No containers, no venv, no pip, no second terminal. If it works on your laptop it works on a
+      $5 VPS, because there is nothing else to install.
+    </p>
+
+    <h3>5 · The "queue" is just a Postgres table</h3>
+    <p style="font-size:0.93rem">
+      This one query replaces Redis + Celery. <code>SKIP LOCKED</code> means two workers would never
+      grab the same job — even though we only run one.
+    </p>
+<pre><span class="k">-- claim the oldest queued episode, atomically</span>
+<span class="k">UPDATE</span> episodes <span class="k">SET</span> status = <span class="s">'running'</span>, locked_at = now()
+<span class="k">WHERE</span> id = (
+  <span class="k">SELECT</span> id <span class="k">FROM</span> episodes
+  <span class="k">WHERE</span> status = <span class="s">'queued'</span>
+  <span class="k">ORDER BY</span> created_at
+  <span class="k">FOR UPDATE SKIP LOCKED</span>
+  <span class="k">LIMIT</span> <span class="n">1</span>
+)
+<span class="k">RETURNING</span> *;</pre>
+<pre><span class="c">// server.js — the worker lives inside the web process</span>
+<span class="k">let</span> busy = <span class="n">false</span>;
+
+setInterval(<span class="k">async</span> () =&gt; {
+  <span class="k">if</span> (busy) <span class="k">return</span>;                       <span class="c">// never overlap jobs</span>
+  busy = <span class="n">true</span>;
+  <span class="k">try</span> {
+    <span class="k">const</span> job = <span class="k">await</span> <span class="f">claimNextJob</span>();        <span class="c">// the query above</span>
+    <span class="k">if</span> (job) <span class="k">await</span> <span class="f">runPipeline</span>(job.id);    <span class="c">// steps 7-9</span>
+  } <span class="k">catch</span> (e) {
+    console.error(e);
+  } <span class="k">finally</span> {
+    busy = <span class="n">false</span>;
+  }
+}, <span class="n">5000</span>);                                     <span class="c">// poll interval</span></pre>
+    <p style="font-size:0.93rem;color:var(--muted)">
+      Bonus: a job stuck in <code>running</code> for more than 30 minutes (crashed laptop) is simply
+      reset to <code>queued</code> — no message broker to clean up.
+    </p>
+
+    <h3>6 · Frontend in the same language</h3>
+    <p style="font-size:0.93rem">
+      HTML generated by JavaScript (EJS), interactivity by HTMX (one 14 KB file in <code>public/</code>).
+      No React, no bundler, no <code>npm run build</code>.
+    </p>
+<pre><span class="c">&lt;!-- views/partials/status.ejs --&gt;</span>
+&lt;div id=<span class="s">"status"</span>
+     hx-get=<span class="s">"/episodes/&lt;%= episode.id %&gt;"</span>
+     hx-trigger=<span class="s">"every 2s"</span>
+     hx-swap=<span class="s">"outerHTML"</span>&gt;
+  &lt;span class=<span class="s">"stage"</span>&gt;&lt;%= episode.stage %&gt;&lt;/span&gt;  <span class="c">&lt;%# transcribing… %&gt;</span>
+  <% <span class="k">if</span> (episode.status === <span class="s">'done'</span>) { %>
+    &lt;a href=<span class="s">"/episodes/&lt;%= episode.id %&gt;/download/notes"</span>&gt;Download package&lt;/a&gt;
+  <% } %>
+&lt;/div&gt;</pre>
+
+    <h3>7 · Step A + B — FFmpeg and Whisper, both inside Node</h3>
+<pre><span class="c">// steps/extract_audio.js — ffmpeg is just a child process</span>
+<span class="k">import</span> { execFile } <span class="k">from</span> <span class="s">"node:child_process"</span>;
+<span class="k">import</span> { promisify } <span class="k">from</span> <span class="s">"node:util"</span>;
+<span class="k">const</span> run = promisify(execFile);
+
+<span class="k">await</span> <span class="f">run</span>(<span class="s">"ffmpeg"</span>, [<span class="s">"-y"</span>, <span class="s">"-i"</span>, src,
+  <span class="s">"-vn"</span>, <span class="s">"-ac"</span>, <span class="s">"1"</span>, <span class="s">"-ar"</span>, <span class="s">"16000"</span>,   <span class="c">// mono 16 kHz = what Whisper wants</span>
+  <span class="s">"-c:a"</span>, <span class="s">"pcm_s16le"</span>, dst]);</pre>
+<pre><span class="c">// steps/transcribe.js — Whisper runs in-process, no Python</span>
+<span class="k">import</span> { pipeline } <span class="k">from</span> <span class="s">"@huggingface/transformers"</span>;
+
+<span class="k">const</span> asr = <span class="k">await</span> <span class="f">pipeline</span>(<span class="s">"automatic-speech-recognition"</span>,
+  <span class="s">"Xenova/whisper-small"</span>,              <span class="c">// downloaded once, cached on disk</span>
+  { dtype: <span class="s">"q8"</span>, device: <span class="s">"cpu"</span> });      <span class="c">// quantized → fast on a laptop</span>
+
+<span class="k">const</span> pcm = <span class="f">readWavMono</span>(audioPath);      <span class="c">// Float32Array, already 16 kHz</span>
+<span class="k">const</span> { text, chunks } = <span class="k">await</span> <span class="f">asr</span>(pcm, {
+  chunk_length_s: <span class="n">30</span>, return_timestamps: <span class="n">true</span>,
+});
+<span class="c">// → transcript.srt with timestamps (also reused as real subtitles)</span></pre>
+    <div class="callout">
+      <b>If Node Whisper is too slow on your machine</b>, you have two escape hatches that keep the
+      project Python-free: build <b>whisper.cpp</b> once and call it as a child process (same shape as
+      the ffmpeg call above), or use a cheap hosted transcription endpoint for the worst case.
+      Start with <code>whisper-small</code> in-process — for a 45-min episode expect a few minutes on a laptop.
+    </div>
+
+    <h3>8 · Step C–G — text <i>and</i> images, both on OpenRouter</h3>
+    <p style="font-size:0.93rem">
+      One API key, one provider, two endpoints — and a <b>different cheapest model for each job</b>.
+      Node 18+ has <code>fetch</code> built in, so there's no HTTP library to learn either.
+    </p>
+
+    <h4>Text — <code>POST /api/v1/chat/completions</code></h4>
+<pre><span class="c">// steps/ai_text.js</span>
+<span class="k">const</span> MODEL = process.env.LLM_MODEL ?? <span class="s">"deepseek/deepseek-chat"</span>;  <span class="c">// cheap · swap freely</span>
+
+<span class="k">export async function</span> <span class="f">ask</span>(prompt, { json = <span class="n">true</span> } = {}) {
+  <span class="k">const</span> r = <span class="k">await</span> <span class="f">fetch</span>(<span class="s">"https://openrouter.ai/api/v1/chat/completions"</span>, {
+    method: <span class="s">"POST"</span>,
+    headers: {
+      Authorization: <span class="s">`Bearer ${process.env.OPENROUTER_API_KEY}`</span>,
+      <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span>,
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      messages: [
+        { role: <span class="s">"system"</span>, content: <span class="s">"You are a podcast content editor."</span> },
+        { role: <span class="s">"user"</span>, content: prompt },
+      ],
+      response_format: json ? { type: <span class="s">"json_object"</span> } : { type: <span class="s">"text"</span> },
+    }),
+  });
+  <span class="k">if</span> (!r.ok) <span class="k">throw new</span> <span class="f">Error</span>(<span class="s">`LLM ${r.status}: ${await r.text()}`</span>);
+  <span class="k">const</span> data = <span class="k">await</span> r.json();
+  <span class="k">return</span> JSON.parse(data.choices[<span class="n">0</span>].message.content);
+}
+
+<span class="c">// the 5 deliverables are just 5 calls with 5 prompt files</span>
+notes      = <span class="k">await</span> <span class="f">ask</span>(<span class="f">loadPrompt</span>(<span class="s">"show_notes.txt"</span>, { transcript }));
+chapters   = <span class="k">await</span> <span class="f">ask</span>(<span class="f">loadPrompt</span>(<span class="s">"chapters.txt"</span>,    { transcript }));
+blog       = <span class="k">await</span> <span class="f">ask</span>(<span class="f">loadPrompt</span>(<span class="s">"blog_post.txt"</span>,   { transcript }));
+posts      = <span class="k">await</span> <span class="f">ask</span>(<span class="f">loadPrompt</span>(<span class="s">"social_posts.txt"</span>, { transcript }));
+newsletter = <span class="k">await</span> <span class="f">ask</span>(<span class="f">loadPrompt</span>(<span class="s">"newsletter.txt"</span>,  { transcript }));</pre>
+
+    <h4>Images — <code>POST /api/v1/images</code></h4>
+<pre><span class="c">// steps/ai_image.js — same key, different endpoint, cheapest image model</span>
+<span class="k">const</span> IMAGE_MODEL = process.env.IMAGE_MODEL ?? <span class="s">"recraft-ai/recraft-v4.1-flash-v2"</span>;
+
+<span class="k">export async function</span> <span class="f">generateImage</span>(prompt, destPath) {
+  <span class="k">const</span> r = <span class="k">await</span> <span class="f">fetch</span>(<span class="s">"https://openrouter.ai/api/v1/images"</span>, {
+    method: <span class="s">"POST"</span>,
+    headers: {
+      Authorization: <span class="s">`Bearer ${process.env.OPENROUTER_API_KEY}`</span>,
+      <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span>,
+    },
+    body: JSON.stringify({
+      model: IMAGE_MODEL,
+      prompt,
+      aspect_ratio: <span class="s">"1:1"</span>,              <span class="c">// square, ready for Instagram</span>
+      quality: <span class="s">"low"</span>,                   <span class="c">// cheapest tier where supported</span>
+      response_format: <span class="s">"b64_json"</span>,      <span class="c">// bytes straight from the response</span>
+    }),
+  });
+  <span class="k">if</span> (!r.ok) <span class="k">throw new</span> <span class="f">Error</span>(<span class="s">`IMAGE ${r.status}`</span>);
+  <span class="k">const</span> j = <span class="k">await</span> r.json();
+  <span class="k">await</span> fs.writeFile(destPath, Buffer.from(j.data[<span class="n">0</span>].b64_json, <span class="s">"base64"</span>));
+  <span class="k">return</span> j.usage?.cost ?? <span class="n">0</span>;           <span class="c">// OpenRouter tells us exactly what it cost</span>
+}
+
+<span class="c">// one image per social post, run in parallel</span>
+<span class="k">await</span> Promise.all(posts.map((p, i) =&gt;
+  <span class="f">generateImage</span>(p.image_prompt, <span class="s">`storage/artifacts/${id}/image${i + 1}.png`</span>)));</pre>
+
+    <h4>Cheapest models (v1 defaults)</h4>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Job</th><th>Model class</th><th>Typical cost</th></tr></thead>
+      <tbody>
+        <tr><td>Text (5 calls)</td><td><b>DeepSeek / Qwen / GLM</b> class — Chinese models are usually the cheapest</td><td>fractions of a cent per call (~$0.005–0.03 total)</td></tr>
+        <tr><td>Images (4 per episode)</td><td><b>Recraft V4.1 Flash</b> / <b>Seedream Flash</b> class — priced <i>per image</i></td><td>~$0.007–0.04 per image</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout">
+      <b>How to keep it cheapest without hardcoding a price:</b> call
+      <code>GET /api/v1/images/models</code> (and <code>GET /api/v1/models</code>) to list what's
+      available with live pricing, then keep your choice in <code>.env</code> as
+      <code>LLM_MODEL</code> and <code>IMAGE_MODEL</code>. Prices and rankings change — the code
+      never does. Also record <code>usage.cost</code> from every response into the database, so you
+      always know the real cost of one episode.
+    </div>
+
+    <h3>9 · Storage — everything on our own disk</h3>
+<pre>storage/
+├── uploads/2f9c…/source.mp4          <span class="c"># what the user gave us</span>
+└── artifacts/2f9c…/
+    ├── audio.wav                     <span class="c"># ffmpeg</span>
+    ├── transcript.srt                <span class="c"># whisper</span>
+    ├── notes.md · chapters.json · blog.md · posts.json · newsletter.md
+    └── image1.png … image4.png       <span class="c"># from OpenRouter /images</span></pre>
+<pre><span class="c">// download = one normal file response, no SDK</span>
+app.get(<span class="s">"/episodes/:id/download/:kind"</span>, (req, res) =&gt; {
+  res.sendFile(path.join(ARTIFACTS, req.params.id, <span class="f">fileName</span>(req.params.kind)));
+});</pre>
+    <ul>
+      <li>Nothing leaves the server except the prompts you send to OpenRouter.</li>
+      <li>Watch disk space: a 45-min video ≈ 100 MB. Keep episodes for N days, then delete
+          <code>uploads/</code> (keep the small text outputs forever — they're a few KB).</li>
+      <li>Backups = copy one folder + <code>pg_dump</code>. That's it.</li>
+    </ul>
+
+    <h3>10 · Database — two tables, that's all</h3>
+<pre><span class="k">CREATE TABLE</span> episodes (
+  id          uuid <span class="k">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  filename    text <span class="k">NOT NULL</span>,
+  media_type  text,                    <span class="c">'video' | 'audio'</span>
+  status      text <span class="k">DEFAULT</span> <span class="s">'queued'</span>,   <span class="c">'queued|running|done|failed'</span>
+  stage       text,                    <span class="c">'extracting|transcribing|writing|imaging|packaging'</span>
+  error       text,
+  locked_at   timestamptz,             <span class="c"># crash recovery</span>
+  created_at  timestamptz <span class="k">DEFAULT</span> now()
+);
+
+<span class="k">CREATE TABLE</span> outputs (
+  episode_id uuid <span class="k">REFERENCES</span> episodes(id) <span class="k">ON DELETE CASCADE</span>,
+  kind       text,                    <span class="c">'transcript|notes|chapters|blog|posts|newsletter|image1…'</span>
+  body       text,                    <span class="c"># small text outputs, ready to render</span>
+  path       text,                    <span class="c"># files (images, srt)</span>
+  cost_usd   numeric,                 <span class="c"># what this output actually cost us</span>
+  <span class="k">PRIMARY KEY</span> (episode_id, kind)
+);</pre>
+    <p style="font-size:0.93rem">
+      <b><code>outputs</code> is the checkpoint system:</b> before running a step, check if the row
+      exists. If it does, skip it. A retry after a crash re-does zero AI calls — it costs nothing.
+      The <code>cost_usd</code> column gives you your real margin per episode.
+    </p>
+
+    <h3>11 · Routes — five of them</h3>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>Path</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET</code></td><td><code>/</code></td><td>Upload page (EJS template)</td></tr>
+        <tr><td><code>POST</code></td><td><code>/episodes</code></td><td>Saves the file to <code>storage/uploads/</code>, inserts a <code>queued</code> row</td></tr>
+        <tr><td><code>GET</code></td><td><code>/episodes/:id</code></td><td>Small HTML partial: stage + progress (polled by HTMX)</td></tr>
+        <tr><td><code>GET</code></td><td><code>/episodes/:id/download/:kind</code></td><td><code>res.sendFile</code> from local disk</td></tr>
+        <tr><td><code>POST</code></td><td><code>/episodes/:id/retry</code></td><td>Sets status back to <code>queued</code> (checkpoints protect the cost)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>12 · Edge cases that still matter (even in a simple version)</h3>
+    <ul>
+      <li><b>No speech / music-only file</b> — if Whisper returns almost no words, fail fast with a
+          clear message instead of generating nonsense.</li>
+      <li><b>Slow CPU transcription</b> — 45 min of audio takes a few minutes on a laptop. Show the
+          stage honestly ("transcribing…") so people don't think it hung.</li>
+      <li><b>Invalid JSON from a cheap text model</b> — retry twice with the error appended, then
+          fall back to a dumb rule-based version (split the transcript by silence → "chapters").</li>
+      <li><b>Image call failed</b> — retry once with a second <code>IMAGE_MODEL</code>; if it fails
+          again, save a placeholder card with the caption instead. <b>One failed image must never
+          fail the whole episode.</b></li>
+      <li><b>Cost cap</b> — one <code>MAX_COST_PER_EPISODE</code> constant, fed by the
+          <code>usage.cost</code> OpenRouter returns. A retry loop fails after a few cents, not after $50.</li>
+      <li><b>Disk full</b> — check free space before accepting an upload; a clear 400 beats a
+          mysterious crash at 90%.</li>
+      <li><b>Single worker = serial jobs</b> — perfect for v1. When it gets busy, run a second
+          <code>node worker.js</code>: <code>SKIP LOCKED</code> already makes it safe.</li>
+    </ul>
+
+    <h3>13 · Time &amp; cost budget (one 45-min episode)</h3>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Step</th><th>Runs on</th><th>Latency</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Extract audio (ffmpeg)</td><td>local CPU</td><td>~3 s</td><td>$0</td></tr>
+        <tr><td>Transcribe (whisper-small, q8, in Node)</td><td>local CPU</td><td>2–6 min</td><td>$0</td></tr>
+        <tr><td>5 text calls (notes, chapters, blog, social, newsletter)</td><td>OpenRouter · DeepSeek/Qwen class</td><td>~40 s</td><td><b>~$0.005–0.03</b></td></tr>
+        <tr><td>4 images (1 per social post)</td><td>OpenRouter · Recraft/Seedream Flash class</td><td>~20 s</td><td><b>~$0.03–0.16</b></td></tr>
+        <tr><td>Save files + render page</td><td>local</td><td>&lt;1 s</td><td>$0</td></tr>
+        <tr style="background:rgba(63,185,80,.08)">
+          <td><b>Total</b></td><td>—</td><td><b>~3–7 min</b></td><td><b>≈ $0.04–0.15</b></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout good">
+      One provider, one bill, and every line item is a fraction of a cent. Whisper and FFmpeg are
+      still free, there is no Redis/S3 bill at all, and images — the part everyone assumes is
+      expensive — cost about <b>a few cents per episode</b> on the cheapest per-image models.
+      At <b>$29 per pack</b> the margin is still ~99%.
+    </div>
+
+    <h3>14 · Build it in this order</h3>
+    <ol>
+      <li><b>Upload + status page</b> — Express route, EJS template, the table, the HTMX poll.
+          Nothing intelligent yet: status goes straight to <code>done</code>.</li>
+      <li><b>ffmpeg + Whisper</b> — now a real <code>transcript.srt</code> appears after upload.</li>
+      <li><b>One OpenRouter text call</b> — show notes only. Tune that prompt until you'd publish it.</li>
+      <li><b>The other four text outputs</b> — chapters, blog, social, newsletter. Reuse one <code>ask()</code>.</li>
+      <li><b>Images from OpenRouter</b> — <code>generateImage()</code> per post, saved to
+          <code>storage/artifacts/</code>. Add the second-model fallback.</li>
+      <li><b>Downloads + retry + cost cap</b> — now it's a usable product.</li>
+    </ol>
+
+    <div class="callout">
+      <b>Time estimate:</b> weekend #1 → steps 1–2 working locally. Weekend #2 → the full text
+      pipeline plus images with tuned prompts. That's a demo you can put in front of real podcasters —
+      no Docker, no Redis, no S3, no React, no Python, and one language to maintain.
+    </div>
+
+    <h3>15 · What changes when you outgrow it</h3>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>When this happens</th><th>Add this</th><th>What stays the same</th></tr></thead>
+      <tbody>
+        <tr><td>Jobs start queuing behind each other</td><td>Run the worker as a second process (<code>node worker.js</code>)</td><td>Same code, same Postgres queue</td></tr>
+        <tr><td>Local disk fills up</td><td>Mount a bigger volume (or one S3-compatible bucket later)</td><td>The <code>storage/</code> paths in code don't change</td></tr>
+        <tr><td>Public launch</td><td>A $5–10 VPS + systemd service + domain</td><td>Still <code>npm start</code>, still no Docker</td></tr>
+        <tr><td>Transcription is too slow</td><td>whisper.cpp as a child process, or a cheap hosted transcription API</td><td><code>steps/transcribe.js</code> is the only file touched</td></tr>
+        <tr><td>A cheaper/better model appears</td><td>Change <code>LLM_MODEL</code> or <code>IMAGE_MODEL</code> in <code>.env</code></td><td>OpenRouter key, endpoints and prompt files stay as they are</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ================= MONEY ================= -->
+  <section id="money">
+    <h2><span class="step-no">$</span>Prices &amp; Possible Earnings — Which One Wins?</h2>
+    <div>
+      <span class="tag pipeline">Unit economics</span>
+      <span class="tag local">Cost structure</span>
+      <span class="tag api">AI bills</span>
+    </div>
+
+    <p style="margin-top:14px">
+      Every one of these can make money. The real question is: <b>how much of each dollar you keep</b>,
+      and <b>what happens to your costs when you grow</b>. Below is a side-by-side comparison using one
+      realistic example month for each type.
+    </p>
+
+    <div class="callout">
+      <b>Assumptions (rough, honest numbers):</b> a small VPS costs ~$20/mo, a GPU server ~$150/mo,
+      text AI ≈ $0.001–0.01 per call, images ≈ $0.04–0.08 each, video APIs ≈ $0.05–0.15 per minute.
+      All figures are <b>gross</b> profit — marketing, support, refunds and taxes are not included.
+    </div>
+
+    <h3>1 · The numbers, side by side</h3>
+    <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th><th>What it costs YOU</th><th>What you CHARGE</th>
+          <th>Example month</th><th>Profit</th><th>Margin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1 · No-AI language app</b></td>
+          <td>~$0.02/user for hosting &amp; database. No AI bill at all.</td>
+          <td>$9.99 / month (freemium)</td>
+          <td>1,000 paying users → <b>$9,990</b> revenue, $70 costs</td>
+          <td class="pos"><b>$9,920</b></td>
+          <td><b>99%</b></td>
+        </tr>
+        <tr>
+          <td><b>2 · AI-wrapper language app</b></td>
+          <td>$0.30–1.50 per user / month in text-AI calls (heavy chatters cost more)</td>
+          <td>$12.99 / month</td>
+          <td>1,000 users → <b>$12,990</b> revenue, ~$1,800 AI + $90 hosting</td>
+          <td class="pos"><b>$11,190</b></td>
+          <td><b>86%</b></td>
+        </tr>
+        <tr>
+          <td><b>3 · AI-wrapper subtitle site</b></td>
+          <td><b>$0.60–2.00 per video</b> (per-minute billing — grows with your success)</td>
+          <td>$4.99 per video (or credits)</td>
+          <td>1,000 videos → <b>$4,990</b> revenue, ~$1,500 API + $60 hosting</td>
+          <td class="pos"><b>$3,490</b></td>
+          <td><b>70%</b></td>
+        </tr>
+        <tr>
+          <td><b>4 · Local FFmpeg + Whisper</b></td>
+          <td>~$0.05–0.10 per video — a <b>flat</b> server, no per-minute bill</td>
+          <td>$4.99 per video</td>
+          <td>5,000 videos → <b>$24,950</b> revenue, ~$300 server + $150 bandwidth</td>
+          <td class="pos"><b>$24,650</b></td>
+          <td><b>99%</b></td>
+        </tr>
+        <tr>
+          <td><b>5/6 · AI pipeline (PodAI)</b></td>
+          <td>~$0.04–0.15 per package (5 text calls + 4 images, all on OpenRouter's cheapest models). Whisper = <b>$0</b>, local.</td>
+          <td>$29 per episode pack (or $49/mo subscription)</td>
+          <td>500 packs → <b>$14,500</b> revenue, ~$75 AI + $150 server</td>
+          <td class="pos"><b>$14,275</b></td>
+          <td><b>99%</b></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>2 · What you keep: margin per dollar</h3>
+    <div class="bars">
+      <div class="bar-row"><div class="lbl">1 · No-AI app</div><div class="bar-track"><div class="bar-fill b1" style="width:99%"></div></div><div class="val">99%</div></div>
+      <div class="bar-row"><div class="lbl">2 · AI wrapper (text)</div><div class="bar-track"><div class="bar-fill b2" style="width:86%"></div></div><div class="val">86%</div></div>
+      <div class="bar-row"><div class="lbl">3 · AI wrapper (video)</div><div class="bar-track"><div class="bar-fill b3" style="width:70%"></div></div><div class="val">70%</div></div>
+      <div class="bar-row"><div class="lbl">4 · Local FFmpeg + Whisper</div><div class="bar-track"><div class="bar-fill b4" style="width:99%"></div></div><div class="val">99%</div></div>
+      <div class="bar-row"><div class="lbl">5/6 · Pipeline (PodAI)</div><div class="bar-track"><div class="bar-fill b6" style="width:99%"></div></div><div class="val">99%</div></div>
+    </div>
+
+    <h3>3 · Possible monthly profit at that example volume</h3>
+    <div class="bars">
+      <div class="bar-row"><div class="lbl">1 · 1,000 users</div><div class="bar-track"><div class="bar-fill b1" style="width:40%"></div></div><div class="val">$9,920</div></div>
+      <div class="bar-row"><div class="lbl">2 · 1,000 users</div><div class="bar-track"><div class="bar-fill b2" style="width:45%"></div></div><div class="val">$11,190</div></div>
+      <div class="bar-row"><div class="lbl">3 · 1,000 videos</div><div class="bar-track"><div class="bar-fill b3" style="width:14%"></div></div><div class="val">$3,490</div></div>
+      <div class="bar-row"><div class="lbl">4 · 5,000 videos</div><div class="bar-track"><div class="bar-fill b4" style="width:100%"></div></div><div class="val">$24,650</div></div>
+      <div class="bar-row"><div class="lbl">5/6 · 500 packs</div><div class="bar-track"><div class="bar-fill b6" style="width:57%"></div></div><div class="val">$14,275</div></div>
+    </div>
+
+    <h3>4 · Full scorecard</h3>
+    <p style="font-size:0.9rem;color:var(--muted)">
+      ● = out of 5. "Moat" = how hard it is for a chat prompt or a competitor to copy you.
+    </p>
+    <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Build speed</th><th>Margin</th><th>Moat</th><th>Scales cheaply</th><th>Pricing power</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1 · No-AI app</b></td>
+          <td><span class="dots"><span class="on">●●●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●</span><span class="off">●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●</span><span class="off">●</span></span></td>
+          <td><span class="dots"><span class="on">●●</span><span class="off">●●●</span></span></td>
+          <td class="total">18</td>
+        </tr>
+        <tr>
+          <td><b>2 · AI wrapper (text)</b></td>
+          <td><span class="dots"><span class="on">●●●●</span><span class="off">●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●</span><span class="off">●</span></span></td>
+          <td><span class="dots"><span class="on">●●</span><span class="off">●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●</span><span class="off">●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●</span><span class="off">●●</span></span></td>
+          <td class="total">16</td>
+        </tr>
+        <tr>
+          <td><b>3 · AI wrapper (video)</b></td>
+          <td><span class="dots"><span class="on">●●●●</span><span class="off">●</span></span></td>
+          <td><span class="dots"><span class="on">●●</span><span class="off">●●●</span></span></td>
+          <td><span class="dots"><span class="on">●</span><span class="off">●●●●</span></span></td>
+          <td><span class="dots"><span class="on">●</span><span class="off">●●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●</span><span class="off">●●●</span></span></td>
+          <td class="total">10</td>
+        </tr>
+        <tr>
+          <td><b>4 · Local FFmpeg + Whisper</b></td>
+          <td><span class="dots"><span class="on">●●●</span><span class="off">●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●</span><span class="off">●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●</span><span class="off">●</span></span></td>
+          <td><span class="dots"><span class="on">●●</span><span class="off">●●●</span></span></td>
+          <td class="total">17</td>
+        </tr>
+        <tr style="background:rgba(63,185,80,.07)">
+          <td><b>5/6 · Pipeline (PodAI)</b></td>
+          <td><span class="dots"><span class="on">●●</span><span class="off">●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●</span><span class="off">●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●●</span></span></td>
+          <td><span class="dots"><span class="on">●●●●●</span></span></td>
+          <td class="total">21 🏆</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>5 · Verdict — which one is better, and why</h3>
+    <div class="verdicts">
+      <div class="verdict win">
+        <span class="emoji">🏆</span>
+        <h4>Best overall: #6 PodAI pipeline</h4>
+        <p>Highest score. You can charge real money (5 hours of work saved per episode ≈ $150+ of value → $29 is a bargain), costs stay ~$0.15 per package with OpenRouter's cheapest text and image models, and no single prompt can copy it.</p>
+        <span class="tagline">Winner — build this</span>
+      </div>
+      <div class="verdict">
+        <span class="emoji">💚</span>
+        <h4>Best margins: #1 and #4</h4>
+        <p>99% gross margin because there is no per-use AI bill. #4 is especially good: same price as #3, but costs are flat, so growth becomes almost pure profit.</p>
+        <span class="tagline" style="color:var(--accent)">Great cash-flow businesses</span>
+      </div>
+      <div class="verdict">
+        <span class="emoji">⚡</span>
+        <h4>Fastest to launch: #1 / #3</h4>
+        <p>A weekend build with an agent. Good for testing demand — but a weekend build is also a weekend build <i>for your competitor</i>.</p>
+        <span class="tagline" style="color:var(--yellow)">Validate, don't bet on it</span>
+      </div>
+      <div class="verdict bad">
+        <span class="emoji">⚠️</span>
+        <h4>Weakest bet: #3 alone</h4>
+        <p>Lowest score (10). Thinnest margin, costs rise with every success, fully replaceable by one chat prompt, and you're hostage to one provider's pricing.</p>
+        <span class="tagline">Fix it → make it #4 or #6</span>
+      </div>
+    </div>
+
+    <div class="callout good">
+      <b>Why the pipeline wins — five reasons:</b>
+      <ol style="margin-top:8px">
+        <li><b>Value-based pricing.</b> You're not selling "an AI call", you're selling 5 hours back per episode. That justifies $19–49 instead of $4.99.</li>
+        <li><b>Prompt-proof.</b> Levels 1–4 collapse into one message. A 10-step pipeline with files, branching and image generation does not.</li>
+        <li><b>Controllable costs.</b> Whisper is free and local, the server is flat, and the AI part is a known ~$0.04–0.15 per package (cheap OpenRouter text + image models) — you can price with confidence.</li>
+        <li><b>Switching cost.</b> Every episode a podcaster uploads makes your product more valuable to them (history, brand voice, templates). They don't churn lightly.</li>
+        <li><b>Compounding content.</b> The package gets better as you tune prompts — your product improves without changing the price.</li>
+      </ol>
+    </div>
+
+    <div class="callout warn">
+      <b>The costs nobody puts in the table:</b> customer acquisition (ads, content), payment fees
+      (Stripe ≈ 2.9% + $0.30), refunds, support replies, taxes, churn (expect 5–10% monthly on
+      subscriptions), and <b>your own time</b>. A 99% gross margin can become a 40% net margin fast.
+      Also: if a "wrapper" provider changes its ToS or raises prices, your margin can vanish overnight —
+      that's the real risk of type #3.
+    </div>
+  </section>
+
+  <!-- ================= Q&A ================= -->
+  <section id="qa">
+    <h2><span class="step-no">?</span>Q&amp;A — Questions You'll Probably Ask</h2>
+
+    <details open>
+      <summary>Do I actually need AI to build any of these startups?</summary>
+      <div class="ans">
+        <b>No.</b> AI is what you use <i>during development</i> (an agent like OpenCode writes the code),
+        but the product itself can contain zero AI — that's type #1. AI <i>inside</i> the product is a
+        separate decision: it adds capability, but also a per-user bill and a dependency on someone else's model.
+      </div>
+    </details>
+
+    <details>
+      <summary>Which one can I launch fastest as a solo developer?</summary>
+      <div class="ans">
+        <b>Type #1 or #3</b> — a weekend each with a coding agent. Type #4 takes longer (you have to wire
+        FFmpeg, queue jobs, handle failures and manage a GPU/server). Type #6 takes the longest
+        (roughly 2–4 weeks) because you're orchestrating 6+ steps — but it's also the one that
+        justifies charging 5–10× more.
+      </div>
+    </details>
+
+    <details>
+      <summary>How much does one AI API call actually cost?</summary>
+      <div class="ans">
+        Rough numbers: a <b>text</b> call (summarize, write a post) ≈ $0.001–0.01 with mid-tier models — and only a fraction of that with the cheap DeepSeek/Qwen-class models we plan to use.
+        An <b>image</b> ≈ $0.04–0.08 on the big providers (free or near-free elsewhere).
+        A <b>video</b> API ≈ $0.05–0.15 <i>per minute of video</i>.
+        For PodAI, one full content package (5 text calls + 4 images, all via OpenRouter's cheapest models, with local Whisper) lands around
+        <b>$0.04–0.15</b> — which is why charging $29 works.
+      </div>
+    </details>
+
+    <details>
+      <summary>Is Whisper really free? What's the catch?</summary>
+      <div class="ans">
+        Yes — Whisper is open source, so transcription costs <b>$0 per minute</b>. The catch:
+        you provide the compute. A normal CPU transcribes at roughly real-time speed; a GPU does it
+        ~10× faster. So "free" really means "paid once as a server bill" — which is exactly the trade
+        that makes type #4 cheaper than type #3 at scale. (Cloud transcription APIs exist at
+        ~$0.006/min if you'd rather not run it yourself.)
+      </div>
+    </details>
+
+    <details>
+      <summary>Why not just tell my users to use ChatGPT?</summary>
+      <div class="ans">
+        Some users will, and that's fine — that's the honest risk for types #1–#4. You win on
+        <b>convenience</b> (no prompt writing), <b>files</b> (upload → process → download),
+        <b>consistency</b> (same structure every time) and <b>branding</b>. But for #5/#6 the answer is
+        stronger: a single prompt cannot extract audio, transcribe an hour of speech, run five
+        different AI calls and generate images into one downloadable package.
+      </div>
+    </details>
+
+    <details>
+      <summary>What if my AI provider raises prices or shuts down?</summary>
+      <div class="ans">
+        Put every AI call behind a thin "provider layer" in your code so you can swap GPT ↔ Claude ↔
+        Gemini in an afternoon, and keep your prompts as plain text files, not hardcoded blobs.
+        Do the expensive, predictable work locally (Whisper already removes your biggest variable),
+        so a price hike hurts your margin but not your business model.
+      </div>
+    </details>
+
+    <details>
+      <summary>Do I need a GPU?</summary>
+      <div class="ans">
+        Not to start. Whisper runs on a CPU (slower, but fine for your first users) and all text/image
+        generation happens in the cloud. Add a GPU when transcribing becomes your bottleneck —
+        usually the moment you're processing hundreds of hours a month. Rule of thumb: rent first
+        (per-hour GPU), buy only when usage is constant.
+      </div>
+    </details>
+
+    <details>
+      <summary>Is it legal to resell someone else's video AI API?</summary>
+      <div class="ans">
+        Read the provider's terms — many explicitly <b>allow</b> commercial use, some restrict
+        resale, white-labeling or certain content types (faces, copyrighted material). Being a thin
+        reseller also means they can copy your feature into their own product tomorrow. The local
+        route (#4) sidesteps both problems: your toolchain is open source and yours.
+      </div>
+    </details>
+
+    <details>
+      <summary>Subscription or pay-per-use — how do I charge?</summary>
+      <div class="ans">
+        Charge <b>subscriptions</b> where usage is steady and predictable (#1, #2 — $9.99–12.99/mo).
+        Charge <b>credits or per-job</b> where cost scales with the input (#3, #4, #6), e.g. "$4.99 per
+        video" or "3 episode packs for $79". For PodAI, a hybrid works well:
+        <b>$49/month for 4 episodes</b> (subscription for you, predictable for them) with extra packs at $19.
+      </div>
+    </details>
+
+    <details>
+      <summary>How much money can these actually make?</summary>
+      <div class="ans">
+        See the <a href="#money" style="color:var(--accent)">Price &amp; Earnings section</a> — in the
+        example month, the range runs from ~$3,500 (type #3) to ~$24,650 (type #4) in gross profit.
+        Realistic first-year goal for a solo founder: a few thousand dollars a month, because the
+        hard part is never the code — it's distribution (getting podcasters/learners to find you).
+      </div>
+    </details>
+
+    <details>
+      <summary>Which one is the worst business to start?</summary>
+      <div class="ans">
+        <b>Type #3 on its own</b> (score 10/25). It has the thinnest margin, its costs grow with every
+        success, one prompt can replace it, and one provider can break it. It's only worth building as a
+        feature of something bigger — or rebuilt locally as #4, where the same product suddenly has
+        99% margins and flat costs.
+      </div>
+    </details>
+
+    <details>
+      <summary>Should I start simple and evolve later?</summary>
+      <div class="ans">
+        Yes — that's the recommended path. <b>Ship #1 or #4 first</b> to learn who your users are and
+        get your first revenue with near-zero AI risk. Then layer in AI (#2), then turn the single
+        action into a pipeline (#6). Each step raises your price, your margin and your moat. Trying
+        to build PodAI on day one without users is the more common way to waste three months.
+      </div>
+    </details>
+
+    <details>
+      <summary>Why no Redis, no Docker, no S3 — won't a simple stack limit me?</summary>
+      <div class="ans">
+        Only if you start with them. For a first version running on <b>localhost</b>, a Postgres
+        table (<code>FOR UPDATE SKIP LOCKED</code>) is a perfectly good job queue, a local folder is a
+        perfectly good file store, and <code>npm start</code> is a perfectly good deployment.
+        Every one of those tools solves a problem you don't have yet: Redis → multiple workers,
+        Docker → many machines, S3 → petabytes. Adding them later is a small, mechanical change —
+        removing them after you've built around them is not. <b>Start simple, split only when it hurts.</b>
+      </div>
+    </details>
+
+    <details>
+      <summary>Why the same language for frontend and backend?</summary>
+      <div class="ans">
+        Because you maintain one mental model instead of two. With <b>JavaScript everywhere</b> —
+        Express routes, EJS templates, the FFmpeg/Whisper steps, the OpenRouter calls — a bug is
+        searched for in one codebase, a value is passed around in one format, and you only ever need
+        one runtime, one set of dependencies and one <code>node server.js</code> process. React +
+        a separate API means two builds, two deployments and two places to look. Server-rendered
+        HTML + HTMX gives you the live progress updates without any of that.
+      </div>
+    </details>
+
+    <details>
+      <summary>Can OpenCode really build all of this by itself?</summary>
+      <div class="ans">
+        It builds the <b>code</b> — frontend, API routes, FFmpeg/Whisper integration, prompt templates,
+        billing hooks — very well. You still supply the things an agent can't: the content (#1 needs
+        real lessons), a design taste, deployment, and above all <b>users</b>. Think of the agent as a
+        fast junior team; the product decisions stay yours.
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= SUMMARY ================= -->
+  <section id="summary">
+    <h2><span class="step-no">✓</span>Summary — The Evolution in One Table</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Type</th><th>Example</th><th>AI inside?</th>
+          <th>Cost model</th><th>Replaced by one prompt?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td><td>Plain app</td>
+          <td>Language app with built-in resources</td>
+          <td>None (AI only <i>built</i> it)</td>
+          <td>Free per user</td>
+          <td>⚠️ Mostly yes</td>
+        </tr>
+        <tr>
+          <td>2</td><td>AI wrapper (text)</td>
+          <td>Language app + AI tutor</td>
+          <td>1 text API call</td>
+          <td>Per request</td>
+          <td>⚠️ Mostly yes</td>
+        </tr>
+        <tr>
+          <td>3</td><td>AI wrapper (media)</td>
+          <td>Upload video → AI returns subtitled video</td>
+          <td>1 video API call</td>
+          <td>Per minute of video 💸</td>
+          <td>⚠️ Mostly yes</td>
+        </tr>
+        <tr>
+          <td>4</td><td>Local-only clone</td>
+          <td>FFmpeg + Whisper subtitle site</td>
+          <td>Local AI, no API</td>
+          <td>Server/GPU — flat</td>
+          <td>⚠️ Mostly yes</td>
+        </tr>
+        <tr>
+          <td>5</td><td>AI pipeline</td>
+          <td>Any multi-step product</td>
+          <td>Tools + local AI + several APIs</td>
+          <td>Per package</td>
+          <td>❌ No</td>
+        </tr>
+        <tr>
+          <td>6</td><td>PodAI</td>
+          <td>Episode → full content package</td>
+          <td>FFmpeg + Whisper + 5 text calls + image calls</td>
+          <td>Per package</td>
+          <td>❌ No</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <b>The journey:</b> start simple (1–4 are easy to build with an agent like OpenCode and easy to
+      launch), but the durable businesses are built at <b>level 5–6</b> — where <i>local tools,
+      local AI, and multiple AI API calls are chained into a pipeline</i> that produces a
+      <b>package of outputs</b> no single prompt can match.
+    </div>
+  </section>
+
+  <footer>
+    Startup Types Explained · Levels 1–6 · Built as a single static HTML page — no AI, no build step. 🙂
+  </footer>
+
+</main>
+</body>
+</html>

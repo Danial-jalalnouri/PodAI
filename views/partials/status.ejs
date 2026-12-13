@@ -1,0 +1,70 @@
+<%# Live status partial — HTMX re-fetches this every 2s while the job is queued/running %>
+<div id="status"
+  <% if (episode.status === "queued" || episode.status === "running") { %>
+     hx-get="/episodes/<%= episode.id %>"
+     hx-trigger="every 2s"
+     hx-swap="outerHTML"
+  <% } %>>
+
+  <div class="head-row">
+    <span class="badge s-<%= episode.status %>"><%= episode.status %></span>
+    <% if (cost > 0) { %><span class="muted">AI cost: $<%= cost.toFixed(4) %></span><% } %>
+  </div>
+
+  <div class="stages">
+    <% for (const s of stages) {
+         const idx = stages.indexOf(s);
+         const cur = stages.indexOf(episode.stage);
+         const cls = episode.status === "done" ? "done"
+                   : episode.status === "running" && idx < cur ? "done"
+                   : episode.status === "running" && idx === cur ? "run" : ""; %>
+      <div class="st <%= cls %>"><b><%= s %></b></div>
+    <% } %>
+  </div>
+
+  <% if (episode.status === "queued") { %>
+    <p class="muted">Waiting for the worker… (checks every 5 seconds)</p>
+  <% } %>
+
+  <% if (episode.status === "failed") { %>
+    <div class="err">
+      <b>Failed:</b> <%= episode.error %>
+      <form method="post" action="/episodes/<%= episode.id %>/retry" class="inline">
+        <button>↻ Retry (finished steps are not re-paid)</button>
+      </form>
+    </div>
+  <% } %>
+
+  <% const order = ["transcript","notes","chapters","blog","posts","newsletter","image1","image2","image3","image4"]; %>
+  <% const labels = { transcript:"Transcript (.srt)", notes:"Show notes", chapters:"Chapters", blog:"Blog post", posts:"Social posts", newsletter:"Newsletter", image1:"Image · X", image2:"Image · LinkedIn", image3:"Image · Instagram", image4:"Image · Teaser" }; %>
+  <% const ready = order.filter(k => outputs[k]); %>
+
+  <% if (ready.length) { %>
+    <h2>Your content pack</h2>
+    <div class="grid">
+      <% for (const kind of ready) {
+           const out = outputs[kind];
+           const isImg = kind.startsWith("image");
+           const isText = ["transcript","notes","chapters","blog","posts","newsletter"].includes(kind); %>
+        <div class="card <%= isImg ? "img" : "" %>">
+          <div class="card-head">
+            <b><%= labels[kind] %></b>
+            <a class="dl" href="/episodes/<%= episode.id %>/download/<%= kind %>">download</a>
+          </div>
+          <% if (isImg) { %>
+            <% if (out.path) { %>
+              <img src="/episodes/<%= episode.id %>/download/<%= kind %>" alt="<%= labels[kind] %>">
+            <% } else { %>
+              <div class="ph">🖼 image unavailable<br><small><%= JSON.parse(out.body).placeholder || "no caption" %></small></div>
+            <% } %>
+          <% } else { %>
+            <pre class="preview"><%= out.body %></pre>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+    <div class="pack">
+      <a class="btn" href="/episodes/<%= episode.id %>/download/transcript">⬇ one file at a time — see cards above</a>
+    </div>
+  <% } %>
+</div>

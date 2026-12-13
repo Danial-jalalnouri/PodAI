@@ -1,0 +1,14 @@
+You are a SEO-savvy blog writer. Turn this podcast episode transcript into a blog post.
+
+Write 600-900 words of markdown:
+- A catchy H1 title
+- A meta description (max 155 chars) as the first line, prefixed with "META: "
+- An engaging intro that hooks readers who haven't heard the episode
+- 3-5 H2 sections with real substance from the conversation (not filler)
+- A closing paragraph with a call to listen to the episode
+- Naturally include the topic keywords a person would search for
+
+Plain markdown only — no JSON, no commentary about what you're doing.
+
+Episode transcript:
+{{transcript}}

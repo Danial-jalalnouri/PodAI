@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <rect width="1200" height="700" fill="#0d1117"/>
+
+  <!-- top bar -->
+  <rect width="1200" height="64" fill="#161b22"/>
+  <line x1="0" y1="64" x2="1200" y2="64" stroke="#2d333b"/>
+  <circle cx="38" cy="32" r="15" fill="#bc8cff"/>
+  <text x="45" y="38" font-size="16" font-weight="800" fill="#04121f" text-anchor="middle">S</text>
+  <text x="64" y="38" font-size="19" font-weight="700" fill="#e6edf3">Subly</text>
+  <text x="140" y="38" font-size="13" fill="#9198a1">AI-powered auto subtitles</text>
+  <rect x="1050" y="18" width="128" height="30" rx="15" fill="#21262d" stroke="#2d333b"/>
+  <text x="1114" y="38" font-size="13" fill="#9198a1" text-anchor="middle">Sign in</text>
+
+  <!-- upload zone -->
+  <rect x="60" y="100" width="520" height="300" rx="16" fill="#161b22" stroke="#bc8cff" stroke-dasharray="9 7"/>
+  <g transform="translate(320,180)">
+    <rect x="-34" y="-30" width="68" height="52" rx="8" fill="#1c2330" stroke="#bc8cff"/>
+    <rect x="-22" y="-18" width="44" height="28" rx="4" fill="rgba(188,140,255,.25)"/>
+    <polygon points="-6,-11 -6,5 10,-3" fill="#bc8cff"/>
+    <path d="M -14 30 L 14 30 L 24 44 L -24 44 Z" fill="#1c2330" stroke="#bc8cff"/>
+  </g>
+  <text x="320" y="282" font-size="21" font-weight="600" fill="#e6edf3" text-anchor="middle">Drop your video here</text>
+  <text x="320" y="312" font-size="14" fill="#9198a1" text-anchor="middle">MP4 · MOV · WEBM — up to 2 GB</text>
+  <rect x="230" y="332" width="180" height="42" rx="21" fill="#bc8cff"/>
+  <text x="320" y="359" font-size="15" font-weight="600" fill="#04121f" text-anchor="middle">Browse files</text>
+
+  <!-- preview -->
+  <text x="620" y="96" font-size="11" letter-spacing="2" fill="#9198a1">PREVIEW</text>
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a2233"/>
+      <stop offset="1" stop-color="#0b0f16"/>
+    </linearGradient>
+  </defs>
+  <rect x="620" y="110" width="520" height="290" rx="14" fill="url(#grad)" stroke="#2d333b"/>
+  <circle cx="880" cy="240" r="44" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/>
+  <polygon points="868,220 868,260 904,240" fill="#fff"/>
+  <rect x="740" y="338" width="280" height="42" rx="6" fill="rgba(0,0,0,.75)"/>
+  <text x="880" y="366" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">So the pricing really matters here.</text>
+
+  <!-- settings (right column, below preview) -->
+  <rect x="620" y="420" width="250" height="112" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="644" y="450" font-size="14" fill="#9198a1">Subtitle language</text>
+  <rect x="644" y="462" width="202" height="36" rx="8" fill="#21262d" stroke="#2d333b"/>
+  <text x="662" y="486" font-size="14" fill="#e6edf3">🇬🇧 English</text>
+  <text x="826" y="486" font-size="13" fill="#9198a1">▾</text>
+  <text x="644" y="520" font-size="13" fill="#9198a1">Burn into video · hard subs</text>
+
+  <rect x="890" y="420" width="250" height="112" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="914" y="450" font-size="14" fill="#9198a1">Est. cost</text>
+  <text x="914" y="488" font-size="30" font-weight="700" fill="#f0883e">$0.84</text>
+  <text x="914" y="516" font-size="13" fill="#9198a1">14 min video × $0.06/min</text>
+
+  <!-- generate button (left column, below upload) -->
+  <rect x="60" y="420" width="520" height="58" rx="12" fill="#bc8cff"/>
+  <text x="320" y="457" font-size="18" font-weight="700" fill="#04121f" text-anchor="middle">✦ Generate with AI</text>
+  <text x="60" y="506" font-size="13.5" fill="#9198a1">Your server sends the video + a prompt to a cloud video model.</text>
+  <text x="60" y="530" font-size="13.5" fill="#ff7b72">⚠ Every run bills your account — per minute of video.</text>
+
+  <!-- flow row -->
+  <g font-size="13">
+    <rect x="60" y="562" width="200" height="64" rx="10" fill="rgba(88,166,255,.1)" stroke="rgba(88,166,255,.45)"/>
+    <text x="160" y="588" fill="#58a6ff" text-anchor="middle" font-weight="600" font-size="14">1 · Upload</text>
+    <text x="160" y="612" fill="#9198a1" text-anchor="middle">video.mp4</text>
+
+    <rect x="280" y="562" width="200" height="64" rx="10" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.45)"/>
+    <text x="380" y="588" fill="#bc8cff" text-anchor="middle" font-weight="600" font-size="14">2 · Send prompt</text>
+    <text x="380" y="612" fill="#9198a1" text-anchor="middle">"add subtitles"</text>
+
+    <rect x="500" y="562" width="200" height="64" rx="10" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.45)"/>
+    <text x="600" y="588" fill="#bc8cff" text-anchor="middle" font-weight="600" font-size="14">3 · Video AI</text>
+    <text x="600" y="612" fill="#9198a1" text-anchor="middle">cloud API</text>
+
+    <rect x="720" y="562" width="200" height="64" rx="10" fill="rgba(240,136,62,.1)" stroke="rgba(240,136,62,.45)"/>
+    <text x="820" y="588" fill="#f0883e" text-anchor="middle" font-weight="600" font-size="14">4 · New video</text>
+    <text x="820" y="612" fill="#9198a1" text-anchor="middle">subs burned in</text>
+
+    <rect x="940" y="562" width="200" height="64" rx="10" fill="rgba(240,136,62,.1)" stroke="rgba(240,136,62,.45)"/>
+    <text x="1040" y="588" fill="#f0883e" text-anchor="middle" font-weight="600" font-size="14">5 · Download</text>
+    <text x="1040" y="612" fill="#9198a1" text-anchor="middle">ready ✅</text>
+  </g>
+  <g fill="#9198a1" font-size="16">
+    <text x="264" y="600">→</text><text x="484" y="600">→</text><text x="704" y="600">→</text><text x="924" y="600">→</text>
+  </g>
+
+  <text x="60" y="662" font-size="14" fill="#9198a1">AI wrapper: the whole product is one prompt around someone else's video model.</text>
+  <text x="60" y="686" font-size="14" fill="#ff7b72">→ A single chat prompt "add subtitles to this video" can do the same thing.</text>
+</svg>

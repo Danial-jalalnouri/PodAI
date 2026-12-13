@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <rect width="1200" height="700" fill="#0d1117"/>
+
+  <!-- top bar -->
+  <rect width="1200" height="64" fill="#161b22"/>
+  <line x1="0" y1="64" x2="1200" y2="64" stroke="#2d333b"/>
+  <circle cx="38" cy="32" r="15" fill="#bc8cff"/>
+  <text x="45" y="38" font-size="16" font-weight="800" fill="#04121f" text-anchor="middle">L</text>
+  <text x="64" y="38" font-size="19" font-weight="700" fill="#e6edf3">LinguaDeck <tspan font-size="13" fill="#bc8cff">· AI Tutor</tspan></text>
+  <rect x="1032" y="18" width="146" height="30" rx="15" fill="rgba(188,140,255,.15)" stroke="#bc8cff"/>
+  <text x="1105" y="38" font-size="13" fill="#bc8cff" text-anchor="middle">✦ AI API connected</text>
+
+  <!-- sidebar -->
+  <rect x="0" y="64" width="300" height="636" fill="#161b22"/>
+  <line x1="300" y1="64" x2="300" y2="700" stroke="#2d333b"/>
+  <text x="24" y="104" font-size="11" letter-spacing="2" fill="#9198a1">LOCAL RESOURCES</text>
+  <rect x="14" y="120" width="272" height="40" rx="8" fill="#21262d"/>
+  <text x="32" y="146" font-size="14" fill="#c9d1d1">📚 Course library</text>
+  <rect x="14" y="168" width="272" height="40" rx="8" fill="#21262d"/>
+  <text x="32" y="194" font-size="14" fill="#c9d1d1">🃏 Flashcards</text>
+  <rect x="14" y="216" width="272" height="40" rx="8" fill="#21262d"/>
+  <text x="32" y="242" font-size="14" fill="#c9d1d1">🎧 Audio library</text>
+  <line x1="24" y1="286" x2="276" y2="286" stroke="#2d333b"/>
+  <text x="24" y="318" font-size="11" letter-spacing="2" fill="#9198a1">AI FEATURES</text>
+  <rect x="14" y="334" width="272" height="40" rx="8" fill="rgba(188,140,255,.14)" stroke="#bc8cff"/>
+  <text x="32" y="360" font-size="14" fill="#bc8cff">✦ Chat tutor</text>
+  <rect x="14" y="382" width="272" height="40" rx="8" fill="#21262d"/>
+  <text x="32" y="408" font-size="14" fill="#c9d1d1">✓ Sentence corrector</text>
+  <rect x="14" y="430" width="272" height="40" rx="8" fill="#21262d"/>
+  <text x="32" y="456" font-size="14" fill="#c9d1d1">✦ Generate exercises</text>
+  <text x="24" y="530" font-size="12" fill="#9198a1">API spend this month</text>
+  <text x="24" y="558" font-size="22" font-weight="700" fill="#f0883e">$12.40</text>
+  <rect x="24" y="576" width="252" height="8" rx="4" fill="#21262d"/>
+  <rect x="24" y="576" width="88" height="8" rx="4" fill="#f0883e"/>
+  <text x="24" y="612" font-size="12" fill="#9198a1">≈ 8,300 requests · $0.0015 each</text>
+
+  <!-- left content: flashcards -->
+  <text x="332" y="106" font-size="11" letter-spacing="2" fill="#9198a1">YOUR FLASHCARDS</text>
+  <rect x="332" y="122" width="380" height="200" rx="14" fill="#1c2330" stroke="#2d333b"/>
+  <text x="522" y="176" font-size="34" font-weight="700" fill="#e6edf3" text-anchor="middle">el mercado</text>
+  <text x="522" y="212" font-size="17" fill="#9198a1" text-anchor="middle">the market</text>
+  <rect x="440" y="244" width="164" height="38" rx="19" fill="#58a6ff"/>
+  <text x="522" y="268" font-size="14" font-weight="600" fill="#04121f" text-anchor="middle">Next card</text>
+
+  <rect x="332" y="338" width="380" height="120" rx="14" fill="#1c2330" stroke="#2d333b"/>
+  <text x="356" y="374" font-size="15" font-weight="600" fill="#e6edf3">Quiz result</text>
+  <text x="356" y="402" font-size="13" fill="#9198a1">8 / 10 correct · +40 XP</text>
+  <rect x="356" y="420" width="332" height="8" rx="4" fill="#21262d"/>
+  <rect x="356" y="420" width="266" height="8" rx="4" fill="#3fb950"/>
+
+  <rect x="332" y="474" width="380" height="180" rx="14" fill="#1c2330" stroke="#2d333b"/>
+  <text x="356" y="510" font-size="15" font-weight="600" fill="#e6edf3">Generated exercises ✦</text>
+  <text x="356" y="540" font-size="13" fill="#9198a1">1. Fill in the blank: Yo ___ en casa.</text>
+  <text x="356" y="568" font-size="13" fill="#9198a1">2. Translate: "The market is open."</text>
+  <text x="356" y="596" font-size="13" fill="#9198a1">3. Conjugate: tener → ellos</text>
+  <text x="356" y="630" font-size="12" fill="#bc8cff">created by AI API call · 0.4s</text>
+
+  <!-- right: chat panel -->
+  <rect x="744" y="88" width="432" height="566" rx="14" fill="#161b22" stroke="#2d333b"/>
+  <rect x="744" y="88" width="432" height="52" rx="14" fill="#1c2330"/>
+  <line x1="744" y1="140" x2="1176" y2="140" stroke="#2d333b"/>
+  <circle cx="774" cy="114" r="13" fill="#bc8cff"/>
+  <text x="774" y="119" font-size="14" fill="#04121f" text-anchor="middle">✦</text>
+  <text x="798" y="119" font-size="15" font-weight="600" fill="#e6edf3">AI Tutor</text>
+  <text x="1156" y="119" font-size="12" fill="#3fb950" text-anchor="end">● online</text>
+
+  <!-- chat bubbles -->
+  <rect x="874" y="164" width="286" height="58" rx="10" fill="rgba(88,166,255,.12)" stroke="rgba(88,166,255,.4)"/>
+  <text x="894" y="190" font-size="13.5" fill="#e6edf3">Teach me 10 words about</text>
+  <text x="894" y="210" font-size="13.5" fill="#e6edf3">ordering coffee ☕</text>
+
+  <rect x="768" y="238" width="392" height="128" rx="10" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.4)"/>
+  <text x="788" y="264" font-size="13.5" fill="#c9d1d9">1. el café — the coffee</text>
+  <text x="788" y="288" font-size="13.5" fill="#c9d1d9">2. la taza — the cup</text>
+  <text x="788" y="312" font-size="13.5" fill="#c9d1d9">3. con leche — with milk</text>
+  <text x="788" y="336" font-size="13.5" fill="#c9d1d9">4. la cuenta — the bill</text>
+  <text x="788" y="358" font-size="11.5" fill="#9198a1">… 6 more generated for you</text>
+
+  <rect x="874" y="382" width="286" height="58" rx="10" fill="rgba(88,166,255,.12)" stroke="rgba(88,166,255,.4)"/>
+  <text x="894" y="408" font-size="13.5" fill="#e6edf3">Correct this: "Yo quiero</text>
+  <text x="894" y="428" font-size="13.5" fill="#e6edf3">un café con leche, por favor"</text>
+
+  <rect x="768" y="456" width="340" height="58" rx="10" fill="rgba(63,185,80,.1)" stroke="rgba(63,185,80,.4)"/>
+  <text x="788" y="482" font-size="13.5" fill="#e6edf3">✅ Perfect! Your sentence is</text>
+  <text x="788" y="502" font-size="13.5" fill="#e6edf3">correct and completely natural.</text>
+
+  <!-- input -->
+  <rect x="768" y="576" width="392" height="48" rx="24" fill="#1c2330" stroke="#2d333b"/>
+  <text x="794" y="606" font-size="14" fill="#9198a1">Ask your tutor anything…</text>
+  <circle cx="1134" cy="600" r="18" fill="#bc8cff"/>
+  <polygon points="1127,592 1127,608 1143,600" fill="#04121f"/>
+</svg>

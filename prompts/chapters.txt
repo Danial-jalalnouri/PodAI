@@ -1,0 +1,13 @@
+You turn a timestamped transcript into podcast chapter markers.
+
+Create 4-7 chapters. Rules:
+- Each chapter has an "start" time in mm:ss taken from the transcript timestamps
+- Each chapter has a "title" of max 6 words, written for a listener scanning a page
+- Cover the whole episode, from 00:00 to the end
+- Chapters must reflect actual topic changes in the transcript
+
+Return JSON exactly in this shape:
+{"chapters": [{"start": "03:12", "title": "…"}]}
+
+Timestamped transcript (SRT):
+{{transcript}}

@@ -1,0 +1,16 @@
+You are the show-notes editor for a podcast.
+
+Based on the episode transcript below, write show notes:
+- A 2-3 sentence summary of the episode
+- 4-6 bullet key takeaways (each one sentence, specific, useful)
+- A one-line guest/episode title suggestion
+
+Return JSON exactly in this shape:
+{
+  "title_suggestion": "…",
+  "summary": "…",
+  "takeaways": ["…", "…"]
+}
+
+Transcript:
+{{transcript}}

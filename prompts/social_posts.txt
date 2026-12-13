@@ -1,0 +1,16 @@
+You are the social editor for this podcast.
+
+Based on the episode transcript below, write 4 posts:
+- "x": for X/Twitter — max 280 chars, no hashtag spam, one sharp insight
+- "linkedin": professional tone, 600-900 chars, the first line is a hook
+- "instagram": casual, max 150 chars, ends with a question
+- "teaser": a short newsletter teaser, 40-70 words
+
+For every post also write an "image_prompt": a vivid description of a bold,
+text-free square illustration (no words, no letters, no logos) that matches the mood.
+
+Return JSON exactly in this shape:
+{"posts": [{"network": "x", "caption": "…", "image_prompt": "…"}, …]}
+
+Transcript:
+{{transcript}}

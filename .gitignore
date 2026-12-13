@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# user files + generated artifacts (can be GBs)
+storage/
+
+# secrets — never commit (the empty template .env.example IS tracked)
+.env
+
+# logs + process junk
+*.log
+nohup.out
+
+# macOS
+.DS_Store

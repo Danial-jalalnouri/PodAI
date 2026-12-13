@@ -1,0 +1,14 @@
+You write the weekly newsletter paragraph for this podcast's subscribers.
+
+Based on the transcript below, write:
+- A subject line (max 60 chars)
+- 120-160 words: what happened in this episode, the single best insight,
+  and why the reader should listen. Warm, personal, one human talking to another.
+  No marketing fluff, no "in this episode we discuss".
+
+Plain text output, two lines:
+SUBJECT: …
+BODY: …
+
+Transcript:
+{{transcript}}

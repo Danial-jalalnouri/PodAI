@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <rect width="1200" height="700" fill="#0d1117"/>
+
+  <!-- top bar -->
+  <rect width="1200" height="64" fill="#161b22"/>
+  <line x1="0" y1="64" x2="1200" y2="64" stroke="#2d333b"/>
+  <circle cx="38" cy="32" r="15" fill="#f0883e"/>
+  <text x="45" y="38" font-size="16" font-weight="800" fill="#04121f" text-anchor="middle">P</text>
+  <text x="64" y="38" font-size="19" font-weight="700" fill="#e6edf3">PodAI</text>
+  <text x="140" y="38" font-size="13" fill="#9198a1">turn one episode into a week of content</text>
+  <rect x="1030" y="18" width="148" height="30" rx="15" fill="rgba(240,136,62,.15)" stroke="#f0883e"/>
+  <text x="1104" y="38" font-size="13" fill="#f0883e" text-anchor="middle">✦ 7 outputs ready</text>
+
+  <!-- input card -->
+  <rect x="40" y="90" width="1120" height="128" rx="14" fill="#161b22" stroke="#2d333b"/>
+  <text x="66" y="124" font-size="11" letter-spacing="2" fill="#9198a1">INPUT · EPISODE 42</text>
+  <text x="66" y="156" font-size="19" font-weight="700" fill="#e6edf3">ep42_pricing_talk.mp4</text>
+  <text x="66" y="182" font-size="13.5" fill="#9198a1">video input → <tspan fill="#3fb950">FFmpeg extracts audio first</tspan> → <tspan fill="#3fb950">Whisper transcribes locally</tspan> · 14:32 · 98 MB</text>
+  <rect x="66" y="194" width="700" height="10" rx="5" fill="#21262d"/>
+  <rect x="66" y="194" width="700" height="10" rx="5" fill="#3fb950"/>
+  <text x="784" y="203" font-size="13" fill="#3fb950">pipeline complete · 3m 41s</text>
+
+  <!-- waveform -->
+  <g fill="#f0883e" opacity="0.9">
+    <rect x="830" y="140" width="5" height="34" rx="2"/><rect x="844" y="128" width="5" height="58" rx="2"/>
+    <rect x="858" y="150" width="5" height="14" rx="2"/><rect x="872" y="122" width="5" height="70" rx="2"/>
+    <rect x="886" y="136" width="5" height="42" rx="2"/><rect x="900" y="146" width="5" height="22" rx="2"/>
+    <rect x="914" y="126" width="5" height="62" rx="2"/><rect x="928" y="142" width="5" height="30" rx="2"/>
+    <rect x="942" y="132" width="5" height="50" rx="2"/><rect x="956" y="150" width="5" height="14" rx="2"/>
+    <rect x="970" y="124" width="5" height="66" rx="2"/><rect x="984" y="138" width="5" height="38" rx="2"/>
+    <rect x="998" y="148" width="5" height="18" rx="2"/><rect x="1012" y="130" width="5" height="54" rx="2"/>
+    <rect x="1026" y="144" width="5" height="26" rx="2"/><rect x="1040" y="126" width="5" height="62" rx="2"/>
+    <rect x="1054" y="150" width="5" height="14" rx="2"/><rect x="1068" y="134" width="5" height="46" rx="2"/>
+    <rect x="1082" y="142" width="5" height="30" rx="2"/><rect x="1096" y="128" width="5" height="58" rx="2"/>
+    <rect x="1110" y="146" width="5" height="22" rx="2"/><rect x="1124" y="136" width="5" height="42" rx="2"/>
+  </g>
+
+  <!-- pipeline mini strip -->
+  <g font-size="12.5">
+    <rect x="40" y="238" width="150" height="52" rx="9" fill="rgba(63,185,80,.1)" stroke="rgba(63,185,80,.5)"/>
+    <text x="115" y="262" fill="#3fb950" text-anchor="middle" font-weight="600">FFmpeg</text>
+    <text x="115" y="280" fill="#9198a1" text-anchor="middle">extract audio</text>
+
+    <rect x="210" y="238" width="150" height="52" rx="9" fill="rgba(63,185,80,.1)" stroke="rgba(63,185,80,.5)"/>
+    <text x="285" y="262" fill="#3fb950" text-anchor="middle" font-weight="600">Whisper</text>
+    <text x="285" y="280" fill="#9198a1" text-anchor="middle">local · $0</text>
+
+    <rect x="380" y="238" width="150" height="52" rx="9" fill="rgba(188,140,255,.1)" stroke="rgba(188,140,255,.5)"/>
+    <text x="455" y="262" fill="#bc8cff" text-anchor="middle" font-weight="600">Text AI ×5</text>
+    <text x="455" y="280" fill="#9198a1" text-anchor="middle">notes, blog, posts</text>
+
+    <rect x="550" y="238" width="150" height="52" rx="9" fill="rgba(247,120,186,.12)" stroke="rgba(247,120,186,.5)"/>
+    <text x="625" y="262" fill="#f778ba" text-anchor="middle" font-weight="600">Image AI</text>
+    <text x="625" y="280" fill="#9198a1" text-anchor="middle">1 per social post</text>
+
+    <rect x="720" y="238" width="150" height="52" rx="9" fill="rgba(240,136,62,.1)" stroke="rgba(240,136,62,.5)"/>
+    <text x="795" y="262" fill="#f0883e" text-anchor="middle" font-weight="600">Packaging</text>
+    <text x="795" y="280" fill="#9198a1" text-anchor="middle">zip / dashboard</text>
+
+    <rect x="900" y="238" width="260" height="52" rx="9" fill="rgba(88,166,255,.1)" stroke="rgba(88,166,255,.5)"/>
+    <text x="1030" y="262" fill="#58a6ff" text-anchor="middle" font-weight="600">Content package</text>
+    <text x="1030" y="280" fill="#9198a1" text-anchor="middle">would take ~5 hours by hand</text>
+  </g>
+  <g fill="#9198a1" font-size="15">
+    <text x="194" y="270">→</text><text x="364" y="270">→</text><text x="534" y="270">→</text><text x="704" y="270">→</text><text x="884" y="270">→</text>
+  </g>
+
+  <!-- output cards -->
+  <text x="40" y="330" font-size="11" letter-spacing="2" fill="#9198a1">OUTPUT PACKAGE</text>
+
+  <!-- 1 transcript -->
+  <rect x="40" y="346" width="360" height="156" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="62" y="378" font-size="15" font-weight="700" fill="#58a6ff">📝 Episode transcript</text>
+  <rect x="62" y="394" width="316" height="8" rx="4" fill="#21262d"/>
+  <rect x="62" y="410" width="300" height="8" rx="4" fill="#21262d"/>
+  <rect x="62" y="426" width="316" height="8" rx="4" fill="#21262d"/>
+  <rect x="62" y="442" width="248" height="8" rx="4" fill="#21262d"/>
+  <rect x="62" y="458" width="316" height="8" rx="4" fill="#21262d"/>
+  <rect x="62" y="474" width="180" height="8" rx="4" fill="#21262d"/>
+  <text x="378" y="492" font-size="11.5" fill="#9198a1" text-anchor="end">Whisper → cleaned by AI</text>
+
+  <!-- 2 show notes -->
+  <rect x="420" y="346" width="360" height="156" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="442" y="378" font-size="15" font-weight="700" fill="#58a6ff">📋 Show notes</text>
+  <text x="442" y="408" font-size="13.5" fill="#c9d1d9">In this episode we unpack why pricing is</text>
+  <text x="442" y="430" font-size="13.5" fill="#c9d1d9">the hardest lever for early founders, and</text>
+  <text x="442" y="452" font-size="13.5" fill="#c9d1d9">the 3 experiments we ran last quarter…</text>
+  <rect x="442" y="468" width="120" height="24" rx="12" fill="rgba(188,140,255,.2)"/>
+  <text x="502" y="485" font-size="11.5" fill="#bc8cff" text-anchor="middle">Text AI call #1</text>
+
+  <!-- 3 chapters -->
+  <rect x="800" y="346" width="360" height="156" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="822" y="378" font-size="15" font-weight="700" fill="#58a6ff">⏱️ Chapter markers</text>
+  <text x="822" y="410" font-size="13.5" font-family="monospace" fill="#f0883e">00:00 — intro &amp; guest bio</text>
+  <text x="822" y="436" font-size="13.5" font-family="monospace" fill="#f0883e">03:12 — we talk about pricing</text>
+  <text x="822" y="462" font-size="13.5" font-family="monospace" fill="#f0883e">09:47 — the 3 experiments</text>
+  <text x="822" y="488" font-size="13.5" font-family="monospace" fill="#f0883e">13:05 — rapid-fire questions</text>
+
+  <!-- 4 blog -->
+  <rect x="40" y="518" width="360" height="156" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="62" y="550" font-size="15" font-weight="700" fill="#58a6ff">🌐 Blog post (SEO)</text>
+  <text x="62" y="580" font-size="16" font-weight="600" fill="#e6edf3">Pricing Is a Lever, Not a Label</text>
+  <rect x="62" y="596" width="316" height="8" rx="4" fill="#21262d"/>
+  <rect x="62" y="612" width="316" height="8" rx="4" fill="#21262d"/>
+  <rect x="62" y="628" width="270" height="8" rx="4" fill="#21262d"/>
+  <text x="62" y="662" font-size="11.5" fill="#9198a1">1,400 words · meta title + description</text>
+
+  <!-- 5 social posts -->
+  <rect x="420" y="518" width="360" height="156" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="442" y="550" font-size="15" font-weight="700" fill="#58a6ff">📣 Social posts ×4</text>
+  <g font-size="12.5">
+    <rect x="442" y="566" width="160" height="46" rx="8" fill="#21262d"/>
+    <text x="456" y="586" fill="#c9d1d9">𝕏 "Pricing isn't a label…"</text>
+    <text x="456" y="604" fill="#f778ba">🖼 image generated</text>
+    <rect x="618" y="566" width="140" height="46" rx="8" fill="#21262d"/>
+    <text x="632" y="586" fill="#c9d1d9">in "3 lessons…"</text>
+    <text x="632" y="604" fill="#f778ba">🖼 image generated</text>
+    <rect x="442" y="620" width="160" height="46" rx="8" fill="#21262d"/>
+    <text x="456" y="640" fill="#c9d1d9">📸 carousel caption</text>
+    <text x="456" y="658" fill="#f778ba">🖼 image generated</text>
+    <rect x="618" y="620" width="140" height="46" rx="8" fill="#21262d"/>
+    <text x="632" y="640" fill="#c9d1d9">✉️ teaser line</text>
+    <text x="632" y="658" fill="#f778ba">🖼 image generated</text>
+  </g>
+
+  <!-- 6 newsletter -->
+  <rect x="800" y="518" width="360" height="156" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="822" y="550" font-size="15" font-weight="700" fill="#58a6ff">✉️ Newsletter paragraph</text>
+  <text x="822" y="580" font-size="13.5" fill="#c9d1d9">This week on the show: why your pricing</text>
+  <text x="822" y="602" font-size="13.5" fill="#c9d1d9">page is really a product decision — plus</text>
+  <text x="822" y="624" font-size="13.5" fill="#c9d1d9">the 3 experiments we couldn't stop</text>
+  <text x="822" y="646" font-size="13.5" fill="#c9d1d9">talking about. Listen in 14 minutes →</text>
+  <text x="822" y="666" font-size="11.5" fill="#bc8cff">Text AI call #5</text>
+</svg>

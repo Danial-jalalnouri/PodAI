@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <rect width="1200" height="700" fill="#0d1117"/>
+
+  <!-- top bar -->
+  <rect width="1200" height="64" fill="#161b22"/>
+  <line x1="0" y1="64" x2="1200" y2="64" stroke="#2d333b"/>
+  <circle cx="38" cy="32" r="15" fill="#3fb950"/>
+  <text x="45" y="38" font-size="16" font-weight="800" fill="#04121f" text-anchor="middle">S</text>
+  <text x="64" y="38" font-size="19" font-weight="700" fill="#e6edf3">Subly <tspan font-size="13" fill="#3fb950">· Local Edition</tspan></text>
+  <rect x="962" y="18" width="216" height="30" rx="15" fill="rgba(63,185,80,.15)" stroke="#3fb950"/>
+  <text x="1070" y="38" font-size="13" fill="#3fb950" text-anchor="middle">● 100% offline · no API</text>
+
+  <!-- pipeline steps -->
+  <g font-size="13">
+    <rect x="60" y="106" width="240" height="94" rx="12" fill="rgba(63,185,80,.1)" stroke="rgba(63,185,80,.5)"/>
+    <text x="84" y="138" fill="#3fb950" font-weight="700" font-size="14">1 · FFmpeg</text>
+    <text x="84" y="164" fill="#c9d1d9">Extract audio from video</text>
+    <text x="84" y="186" fill="#9198a1" font-size="12">ffmpeg -i ep.mp4 -vn ep.wav</text>
+
+    <rect x="340" y="106" width="240" height="94" rx="12" fill="rgba(63,185,80,.1)" stroke="rgba(63,185,80,.5)"/>
+    <text x="364" y="138" fill="#3fb950" font-weight="700" font-size="14">2 · Whisper (local AI)</text>
+    <text x="364" y="164" fill="#c9d1d9">Speech → timed text</text>
+    <text x="364" y="186" fill="#9198a1" font-size="12">whisper ep.wav -o ep.srt</text>
+
+    <rect x="620" y="106" width="240" height="94" rx="12" fill="rgba(63,185,80,.1)" stroke="rgba(63,185,80,.5)"/>
+    <text x="644" y="138" fill="#3fb950" font-weight="700" font-size="14">3 · FFmpeg</text>
+    <text x="644" y="164" fill="#c9d1d9">Burn subtitles into frames</text>
+    <text x="644" y="186" fill="#9198a1" font-size="12">-vf subtitles=ep.srt</text>
+
+    <rect x="900" y="106" width="240" height="94" rx="12" fill="rgba(240,136,62,.1)" stroke="rgba(240,136,62,.5)"/>
+    <text x="924" y="138" fill="#f0883e" font-weight="700" font-size="14">4 · Output</text>
+    <text x="924" y="164" fill="#c9d1d9">ep_subtitled.mp4 ready</text>
+    <text x="924" y="186" fill="#3fb950" font-size="12">✓ $0.00 in API fees</text>
+  </g>
+  <g fill="#9198a1" font-size="18">
+    <text x="306" y="160">→</text><text x="586" y="160">→</text><text x="866" y="160">→</text>
+  </g>
+
+  <!-- terminal -->
+  <rect x="60" y="230" width="700" height="400" rx="12" fill="#04121f" stroke="#2d333b"/>
+  <rect x="60" y="230" width="700" height="40" rx="12" fill="#161b22"/>
+  <rect x="60" y="258" width="700" height="12" fill="#161b22"/>
+  <circle cx="86" cy="250" r="6" fill="#ff7b72"/><circle cx="106" cy="250" r="6" fill="#d29922"/><circle cx="126" cy="250" r="6" fill="#3fb950"/>
+  <text x="410" y="255" font-size="13" fill="#9198a1" text-anchor="middle" font-family="monospace">subly — local pipeline</text>
+  <g font-family="monospace" font-size="13.5">
+    <text x="84" y="304" fill="#3fb950">$ <tspan fill="#e6edf3">ffmpeg -i episode.mp4 -vn -ac 1 -ar 16000 audio.wav</tspan></text>
+    <text x="84" y="330" fill="#9198a1">  video: h264 1920x1080 → audio: pcm_s16le 16kHz ✓ done (2.1s)</text>
+
+    <text x="84" y="368" fill="#3fb950">$ <tspan fill="#e6edf3">whisper audio.wav --model small --output_format srt</tspan></text>
+    <text x="84" y="394" fill="#9198a1">  detected language: english · 100%|████| 42/42 [01:58&lt;00:00]</text>
+    <text x="84" y="420" fill="#9198a1">  audio.srt written — 512 cue blocks, 14:32 duration ✓</text>
+
+    <text x="84" y="458" fill="#3fb950">$ <tspan fill="#e6edf3">ffmpeg -i episode.mp4 -vf subtitles=audio.srt -c:a copy out.mp4</tspan></text>
+    <text x="84" y="484" fill="#9198a1">  frame=26130 fps=297 q=-0.0 Lsize=184220kB time=00:14:32 ✓</text>
+
+    <text x="84" y="522" fill="#3fb950">  ✅ finished — 14.5 min video subtitled locally</text>
+    <text x="84" y="548" fill="#3fb950">  💰 API cost this run: <tspan fill="#e6edf3">$0.00</tspan>   (server electricity ≈ $0.004)</text>
+    <text x="84" y="586" fill="#58a6ff">  speed: 4.1× realtime on M2 GPU</text>
+    <text x="84" y="612" fill="#3fb950">$ <tspan fill="#e6edf3">▊</tspan></text>
+  </g>
+
+  <!-- right panel -->
+  <rect x="790" y="230" width="350" height="190" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="814" y="266" font-size="15" font-weight="600" fill="#e6edf3">Cost comparison</text>
+  <text x="814" y="300" font-size="13" fill="#9198a1">AI wrapper (per 14 min video)</text>
+  <rect x="814" y="310" width="300" height="16" rx="8" fill="rgba(255,123,114,.25)"/>
+  <rect x="814" y="310" width="300" height="16" rx="8" fill="#ff7b72"/>
+  <text x="1114" y="300" font-size="13" fill="#ff7b72" text-anchor="end">$0.84</text>
+  <text x="814" y="352" font-size="13" fill="#9198a1">Local FFmpeg + Whisper</text>
+  <rect x="814" y="362" width="300" height="16" rx="8" fill="#21262d"/>
+  <rect x="814" y="362" width="9" height="16" rx="4" fill="#3fb950"/>
+  <text x="1114" y="352" font-size="13" fill="#3fb950" text-anchor="end">$0.00</text>
+  <text x="814" y="404" font-size="13" fill="#9198a1">Margin at 10k videos / month →</text>
+  <text x="1114" y="404" font-size="15" font-weight="700" fill="#3fb950" text-anchor="end">+$8,400</text>
+
+  <rect x="790" y="440" width="350" height="190" rx="12" fill="#1c2330" stroke="#2d333b"/>
+  <text x="814" y="476" font-size="15" font-weight="600" fill="#e6edf3">Why it's cheaper</text>
+  <text x="814" y="506" font-size="13.5" fill="#c9d1d9">✓ No per-minute API charges</text>
+  <text x="814" y="534" font-size="13.5" fill="#c9d1d9">✓ No provider rate limits</text>
+  <text x="814" y="562" font-size="13.5" fill="#c9d1d9">✓ Works offline / private files</text>
+  <text x="814" y="590" font-size="13.5" fill="#c9d1d9">✓ Flat cost as you scale</text>
+  <text x="814" y="616" font-size="13.5" fill="#f0883e">✗ You must run the servers</text>
+
+  <text x="60" y="672" font-size="14" fill="#9198a1">Same feature as the AI wrapper — <tspan fill="#3fb950">no cloud AI integration, price reduced to near zero</tspan>.</text>
+</svg>
