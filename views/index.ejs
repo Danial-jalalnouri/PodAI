@@ -9,6 +9,7 @@
 </head>
 <body>
   <header class="top">
+    <div class="userbar"><div id="user-button"></div></div>
     <h1>🎙 PodAI</h1>
     <p>Upload an episode → transcript · show notes · chapters · blog · social posts + images</p>
   </header>
@@ -40,5 +41,18 @@
   </main>
 
   <footer>One Node.js process · Postgres only · local Whisper · OpenRouter text + images</footer>
+
+  <% if (pk && auth.userId) { %>
+  <script defer crossorigin="anonymous"
+          src="<%= fapi %>/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+  <script defer crossorigin="anonymous" data-clerk-publishable-key="<%= pk %>"
+          src="<%= fapi %>/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  <script>
+    window.addEventListener("load", async function () {
+      await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+      Clerk.mountUserButton(document.getElementById("user-button"), { afterSignOutUrl: "/sign-in" });
+    });
+  </script>
+  <% } %>
 </body>
 </html>

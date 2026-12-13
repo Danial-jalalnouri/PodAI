@@ -108,3 +108,9 @@ table.list tbody tr:hover { background: var(--panel2); }
 }
 .pack { margin-top: 16px; }
 .pack .btn { background: var(--panel2); color: var(--text); border: 1px solid var(--border); font-weight: 500; }
+
+/* clerk auth */
+.top { position: relative; }
+.userbar { position: absolute; top: 14px; right: 16px; }
+.auth-box { max-width: 440px; margin: 40px auto 0; }
+.auth-alt { text-align: center; margin-top: 14px; color: var(--muted); font-size: .9rem; }

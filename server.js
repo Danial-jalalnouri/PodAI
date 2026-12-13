@@ -16,6 +16,7 @@ import { extractAudio } from "./steps/extract_audio.js";
 import { transcribe } from "./steps/transcribe.js";
 import { ask, checkCostCap } from "./steps/ai_text.js";
 import { generateImage } from "./steps/ai_image.js";
+import { clerkMiddleware, getAuth } from "@clerk/express";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const UPLOADS = path.join(ROOT, "storage", "uploads");
@@ -34,6 +35,40 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/static", express.static(path.join(ROOT, "public")));
 app.get("/static/htmx.min.js", (_req, res) =>
   res.sendFile(path.join(ROOT, "node_modules", "htmx.org", "dist", "htmx.min.js")));
+
+/* ================= AUTH (Clerk) =================
+   Enabled only when both keys are present in .env — without them the app
+   runs open exactly as before, so local/dev/deploys never break. */
+const CLERK_ON = Boolean(process.env.CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY);
+const CLERK_PK = process.env.CLERK_PUBLISHABLE_KEY ?? "";
+// publishable key encodes the Frontend API domain: pk_<env>_<base64("domain$")>
+const CLERK_FAPI = CLERK_PK
+  ? "https://" + Buffer.from(CLERK_PK.split("_")[2], "base64").toString().replace(/\$$/, "")
+  : "";
+if (CLERK_ON) app.use(clerkMiddleware());
+
+// every view gets `auth` (userId), `pk` and `fapi` (Clerk CDN origin)
+app.use((req, res, next) => {
+  res.locals.auth = CLERK_ON ? getAuth(req) : { userId: null };
+  res.locals.pk = CLERK_PK;
+  res.locals.fapi = CLERK_FAPI;
+  next();
+});
+
+// public pages (sign-in / sign-up render Clerk's components client-side)
+app.get("/sign-in", (_req, res) => res.render("sign-in"));
+app.get("/sign-up", (_req, res) => res.render("sign-up"));
+
+// everything below this line requires a signed-in user
+const mustBeSignedIn = (req, res, next) => {
+  if (!CLERK_ON || res.locals.auth.userId) return next();
+  if (req.get("HX-Request")) { // HTMX polls get a full-page redirect, not a partial
+    res.set("HX-Redirect", "/sign-in");
+    return res.status(401).end();
+  }
+  return res.redirect("/sign-in");
+};
+app.use(mustBeSignedIn);
 
 /* ================= ROUTES (five of them) ================= */
 

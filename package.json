@@ -11,6 +11,7 @@
     "models": "node scripts/list-models.js"
   },
   "dependencies": {
+    "@clerk/express": "^2.1.109",
     "@huggingface/transformers": "^3.7.2",
     "dotenv": "^16.4.7",
     "ejs": "^3.1.10",

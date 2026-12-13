@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — PodAI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1><a href="/">🎙 PodAI</a></h1>
+    <p class="crumb">/ sign in</p>
+  </header>
+
+  <main>
+    <div id="auth-box" class="auth-box"></div>
+    <p class="auth-alt">New here? <a href="/sign-up">Create an account</a></p>
+  </main>
+
+  <footer>Sign in to upload episodes and generate content packs</footer>
+
+  <script defer crossorigin="anonymous"
+          src="<%= fapi %>/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+  <script defer crossorigin="anonymous" data-clerk-publishable-key="<%= pk %>"
+          src="<%= fapi %>/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  <script>
+    window.addEventListener("load", async function () {
+      await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+      Clerk.mountSignIn(document.getElementById("auth-box"), { forceRedirectUrl: "/" });
+    });
+  </script>
+</body>
+</html>
